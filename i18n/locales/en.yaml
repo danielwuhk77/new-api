@@ -63,6 +63,11 @@ redemption.expire_time_invalid: "Expiration time cannot be earlier than current 
 # User messages
 user.password_login_disabled: "Password login has been disabled by administrator"
 user.register_disabled: "New user registration has been disabled by administrator"
+user.invite_code_required: "Registration is invite-only. Please enter an invite code"
+user.invite_code_invalid: "Invalid or non-existent invite code"
+user.pending_approval: "Your account is pending admin approval. Please wait."
+user.register_pending_approval: "Registration submitted. Please wait for admin approval before signing in."
+user.approve_success: "User approved successfully"
 user.password_register_disabled: "Password registration has been disabled by administrator, please use third-party account verification"
 user.username_or_password_empty: "Username or password is empty"
 user.username_or_password_error: "Username or password is incorrect, or user has been banned"

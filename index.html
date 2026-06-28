@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title data-i18n="meta.title">Di-Matrix Hong Kong · 数字员工 Agents 平台</title>
+<meta name="description" data-i18n-attr="content" data-i18n="meta.description" content="鼎茂香港 — 为香港及东南亚金融机构与企业 IT 团队打造的数字员工 Agents 平台。以 AI 中枢（Agentic OS）为底座,融合 IT AIOps、金融垂直与通用 Agent 三轨能力。"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+HK:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#070B1A;
+  --bg-2:#0A0F26;
+  --surface:#0E1530;
+  --surface-2:#121A3C;
+  --line:rgba(120,150,255,.14);
+  --line-strong:rgba(120,150,255,.28);
+  --text:#E7ECF7;
+  --text-dim:#9AA6C2;
+  --text-mute:#6B7799;
+  --brand:#5B8DEF;
+  --brand-2:#00E5FF;
+  --brand-3:#8B5CF6;
+  --accent:#22D3EE;
+  --warn:#F59E0B;
+  --ok:#10D9A0;
+  --grad:linear-gradient(120deg,#5B8DEF 0%,#00E5FF 50%,#8B5CF6 100%);
+  --grad-soft:linear-gradient(120deg,rgba(91,141,239,.18),rgba(139,92,246,.18));
+  --shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(120,150,255,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:"Inter","Noto Sans HK","PingFang HK","Microsoft Yahei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+html[lang="en"] body{font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{max-width:1280px;margin:0 auto;padding:0 28px}
+
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(1100px 600px at 12% -10%,rgba(91,141,239,.18),transparent 60%),radial-gradient(900px 500px at 100% 10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(1200px 700px at 50% 110%,rgba(0,229,255,.10),transparent 60%),var(--bg);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(120,150,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);}
+
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,26,.6);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.4px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad);position:relative;overflow:hidden;box-shadow:0 8px 24px -6px rgba(91,141,239,.6);}
+.logo-mark::after{content:"";position:absolute;inset:6px;border-radius:6px;background:var(--bg);}
+.logo-mark::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,255,255,.5) 70%,transparent 80%);animation:spin 6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo-text{font-size:16px}
+.logo-text small{display:block;font-size:11px;color:var(--text-mute);font-weight:400;letter-spacing:1.5px;text-transform:uppercase}
+nav ul{display:flex;list-style:none;gap:26px}
+nav a{font-size:14px;color:var(--text-dim);transition:color .2s}
+nav a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:500;transition:all .25s;white-space:nowrap;}
+.btn-ghost{color:var(--text-dim);border:1px solid var(--line-strong)}
+.btn-ghost:hover{color:#fff;border-color:var(--brand)}
+.btn-primary{background:var(--grad);color:#0A0F26;font-weight:600}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px -8px rgba(91,141,239,.5)}
+
+/* Language switcher */
+.lang-switcher{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(14,21,48,.5);}
+.lang-switcher button{padding:7px 12px;font-size:12px;color:var(--text-mute);font-weight:500;letter-spacing:.4px;font-family:"Inter",system-ui,sans-serif;border-right:1px solid var(--line);transition:all .2s;}
+.lang-switcher button:last-child{border-right:0}
+.lang-switcher button:hover{color:var(--text);background:rgba(91,141,239,.08)}
+.lang-switcher button.active{background:var(--grad);color:#0A0F26;font-weight:700}
+
+.menu-btn{display:none}
+
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;font-size:12px;color:var(--accent);font-weight:500;letter-spacing:.5px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.25);margin-bottom:24px;}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h1{font-size:clamp(34px,4.4vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-bottom:24px;}
+h1 .grad,h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;}
+.hero p.lead{font-size:17.5px;color:var(--text-dim);max-width:620px;margin-bottom:36px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:600px}
+.kpi{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(120,150,255,.04),transparent);}
+.kpi .num{font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .label{font-size:11px;color:var(--text-mute);margin-top:6px;letter-spacing:.4px}
+
+.hero-visual{position:relative;height:560px}
+.orb{position:absolute;border-radius:50%;background:var(--grad);filter:blur(80px);opacity:.4;width:340px;height:340px;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 6s ease-in-out infinite;}
+@keyframes pulse{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.05)}}
+.diagram{position:relative;height:100%;border:1px solid var(--line-strong);border-radius:24px;background:rgba(14,21,48,.5);backdrop-filter:blur(20px);padding:26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);}
+.diag-row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.diag-pill{padding:7px 12px;font-size:11.5px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(120,150,255,.06);color:var(--text-dim);font-family:"JetBrains Mono",monospace;transition:all .3s;}
+.diag-pill.active{color:#fff;border-color:var(--brand-2);background:rgba(0,229,255,.1);box-shadow:0 0 22px -4px var(--brand-2)}
+.diag-core{align-self:center;padding:18px 28px;border-radius:14px;background:var(--grad);color:#0A0F26;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 40px -10px rgba(91,141,239,.6);}
+.diag-line{height:32px;width:1px;background:linear-gradient(180deg,var(--line),var(--brand-2),var(--line));margin:0 auto;animation:flow 2s linear infinite;}
+@keyframes flow{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+.diag-label{font-size:11px;color:var(--text-mute);text-align:center;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+
+section{padding:96px 0;position:relative}
+.section-head{text-align:center;margin-bottom:60px}
+.section-eyebrow{font-size:12px;color:var(--brand-2);letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:14px;display:inline-block;}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-.01em;line-height:1.15;margin-bottom:16px}
+.section-sub{color:var(--text-dim);font-size:16px;max-width:740px;margin:0 auto}
+
+.trust{padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(14,21,48,.3)}
+.trust-grid{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.trust-label{font-size:12px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;flex-shrink:0}
+.trust-logos{display:flex;gap:36px;flex-wrap:wrap;align-items:center;color:var(--text-mute);font-weight:600;font-size:13px;letter-spacing:.5px}
+.trust-logos span{opacity:.6;transition:opacity .2s}
+.trust-logos span:hover{opacity:1;color:var(--text-dim)}
+
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cap-col{padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(120,150,255,.04),transparent);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.cap-col::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.6;}
+.cap-col.feature::before{height:3px;opacity:1}
+.cap-col h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.cap-col .tag{font-size:11px;color:var(--brand-2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.cap-col p.desc{color:var(--text-dim);font-size:13.5px;margin-bottom:22px;line-height:1.6}
+.cap-list{display:flex;flex-direction:column;gap:10px}
+.cap-item{display:flex;gap:12px;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(7,11,26,.4);transition:all .25s;align-items:flex-start;}
+.cap-item:hover{border-color:var(--line-strong);transform:translateX(3px)}
+.cap-icon{width:34px;height:34px;border-radius:9px;flex-shrink:0;background:rgba(91,141,239,.12);color:var(--brand-2);display:flex;align-items:center;justify-content:center;}
+.cap-item h4{font-size:13.5px;font-weight:600;margin-bottom:3px;color:var(--text)}
+.cap-item p{font-size:12px;color:var(--text-mute);line-height:1.55}
+
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ind-card{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(14,21,48,.5);backdrop-filter:blur(10px);transition:all .35s;position:relative;overflow:hidden;}
+.ind-card::before{content:"";position:absolute;inset:0;border-radius:var(--radius);background:var(--grad-soft);opacity:0;transition:opacity .35s;pointer-events:none;}
+.ind-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.ind-card:hover::before{opacity:1}
+.ind-card > *{position:relative}
+.ind-emoji{width:46px;height:46px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#0A0F26;margin-bottom:18px;}
+.ind-card h3{font-size:18px;font-weight:600;margin-bottom:10px}
+.ind-card p{font-size:13.5px;color:var(--text-dim);margin-bottom:16px;line-height:1.6}
+.ind-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ind-tag{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-mute);font-family:"JetBrains Mono",monospace;}
+
+.arch{padding:42px;border-radius:24px;border:1px solid var(--line-strong);background:rgba(14,21,48,.6);backdrop-filter:blur(14px);box-shadow:var(--shadow);}
+.arch-stack{display:flex;flex-direction:column;gap:14px}
+.arch-layer{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center;padding:18px 22px;border-radius:14px;border:1px solid var(--line);background:rgba(7,11,26,.5);transition:all .3s;}
+.arch-layer:hover{border-color:var(--brand);transform:translateX(4px)}
+.arch-layer .name{font-weight:600;font-size:14px;color:var(--brand-2);font-family:"JetBrains Mono",monospace}
+.arch-layer .name small{display:block;font-size:11px;color:var(--text-mute);margin-top:4px;text-transform:uppercase;letter-spacing:1px;font-family:Inter,sans-serif}
+.arch-pills{display:flex;gap:8px;flex-wrap:wrap}
+.arch-pill{padding:6px 12px;font-size:12px;border-radius:8px;background:rgba(120,150,255,.06);border:1px solid var(--line);color:var(--text-dim);font-family:"JetBrains Mono",monospace;}
+.arch-layer.highlight{background:linear-gradient(120deg,rgba(91,141,239,.12),rgba(0,229,255,.08));border-color:var(--brand);}
+.arch-layer.highlight .name{color:#fff}
+
+.comp-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.comp-list{display:flex;flex-direction:column;gap:14px}
+.comp-item{display:flex;gap:18px;padding:22px;border-radius:14px;border:1px solid var(--line);background:rgba(14,21,48,.5);}
+.comp-item .reg{flex-shrink:0;width:90px;height:48px;border-radius:8px;background:rgba(120,150,255,.06);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--brand-2);font-family:"JetBrains Mono",monospace;letter-spacing:.5px;}
+.comp-item h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.comp-item p{font-size:13px;color:var(--text-dim)}
+.residency{padding:32px;border-radius:18px;border:1px solid var(--line-strong);background:rgba(14,21,48,.6);position:sticky;top:90px;}
+.residency h3{font-size:18px;margin-bottom:8px}
+.residency .sub{font-size:13px;color:var(--text-dim);margin-bottom:24px}
+.region-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);}
+.region-row:first-of-type{border-top:0}
+.region-row .name{font-size:14px;font-weight:500}
+.region-row .name small{display:block;font-size:11px;color:var(--text-mute);margin-top:2px}
+.region-row .status{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(16,217,160,.1);color:var(--ok);border:1px solid rgba(16,217,160,.3);font-family:"JetBrains Mono",monospace;}
+
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case-card{padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(14,21,48,.5);transition:all .3s;}
+.case-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.case-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.case-sector{font-size:11px;color:var(--brand-2);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.case-region{font-size:11px;color:var(--text-mute);font-family:"JetBrains Mono",monospace}
+.case-card h3{font-size:17px;font-weight:600;margin-bottom:10px;line-height:1.4}
+.case-card p{font-size:13.5px;color:var(--text-dim);margin-bottom:20px;line-height:1.6}
+.case-metrics{display:flex;gap:18px;padding-top:16px;border-top:1px solid var(--line)}
+.case-metric .v{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:18px;color:#fff}
+.case-metric .l{font-size:10.5px;color:var(--text-mute);margin-top:2px;letter-spacing:.5px}
+
+.about{padding:60px;border-radius:24px;border:1px solid var(--line-strong);background:rgba(14,21,48,.5);backdrop-filter:blur(14px);}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.about h2{margin-bottom:20px}
+.about p{font-size:15px;color:var(--text-dim);margin-bottom:18px}
+.synergy{display:flex;flex-direction:column;gap:14px}
+.synergy-item{padding:18px 22px;border-radius:14px;border:1px solid var(--line);background:rgba(7,11,26,.5);display:flex;gap:16px;align-items:center;}
+.synergy-item .num{width:38px;height:38px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0A0F26;font-family:"JetBrains Mono",monospace;flex-shrink:0;}
+.synergy-item h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.synergy-item p{font-size:13px;color:var(--text-mute);margin:0}
+
+.cta-section{padding:80px 60px;border-radius:28px;background:linear-gradient(120deg,rgba(91,141,239,.18),rgba(0,229,255,.10),rgba(139,92,246,.18));border:1px solid var(--line-strong);text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,rgba(0,229,255,.2),transparent 70%);pointer-events:none;}
+.cta-section h2{margin-bottom:16px}
+.cta-section p{color:var(--text-dim);font-size:16px;margin-bottom:32px;max-width:620px;margin-left:auto;margin-right:auto}
+.cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+footer{padding:60px 0 40px;border-top:1px solid var(--line);margin-top:80px}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:50px;margin-bottom:40px}
+.foot-col h5{font-size:12px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col a{font-size:13.5px;color:var(--text-dim);transition:color .2s}
+.foot-col a:hover{color:var(--text)}
+.foot-about p{font-size:13px;color:var(--text-mute);margin-top:14px;max-width:300px;line-height:1.7}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--line);font-size:12px;color:var(--text-mute);flex-wrap:wrap;gap:18px;}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1100px){.cap-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){
+  .hero-grid,.cap-grid,.ind-grid,.case-grid,.comp-grid,.about-grid,.foot-grid{grid-template-columns:1fr}
+  .hero-visual{height:440px;margin-top:30px}
+  nav ul{display:none}
+  .menu-btn{display:inline-flex;background:none;color:var(--text);padding:8px}
+  .arch-layer{grid-template-columns:1fr;gap:8px}
+  .nav-actions .btn-ghost{display:none}
+  .about,.cta-section{padding:36px 24px}
+  .residency{position:static}
+  section{padding:64px 0}
+}
+@media (max-width:560px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .case-metrics{flex-direction:column;gap:10px}
+  .trust-grid{justify-content:center;text-align:center}
+  .lang-switcher button{padding:6px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">
+      <span class="logo-mark"></span>
+      <span class="logo-text">Di-Matrix Hong Kong<small data-i18n="logo.subtitle">Digital Workforce · 数字员工 Agents</small></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#platform" data-i18n="nav.platform">平台</a></li>
+        <li><a href="#capabilities" data-i18n="nav.capabilities">三轨能力</a></li>
+        <li><a href="#industries" data-i18n="nav.industries">行业方案</a></li>
+        <li><a href="#architecture" data-i18n="nav.architecture">技术架构</a></li>
+        <li><a href="#compliance" data-i18n="nav.compliance">合规</a></li>
+        <li><a href="#cases" data-i18n="nav.cases">客户实践</a></li>
+        <li><a href="#about" data-i18n="nav.about">关于</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button onclick="setLang('zh')" data-lang="zh" class="active">简</button>
+        <button onclick="setLang('tc')" data-lang="tc">繁</button>
+        <button onclick="setLang('en')" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-ghost" href="#cta" data-i18n="nav.contact">联系我们</a>
+      <a class="btn btn-primary" href="#cta"><span data-i18n="nav.demo">申请 Demo</span> <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
+      <button class="menu-btn" aria-label="menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Hong Kong · Powered by Di-Matrix Group</span></span>
+      <h1><span data-i18n="hero.title.l1">从 IT 到业务,统一交付一支</span><br/><span class="grad" data-i18n="hero.title.hi">数字员工 Agents</span> <span data-i18n="hero.title.l2">团队</span></h1>
+      <p class="lead" data-i18n="hero.lead">以 AI 中枢（Agentic OS）为底座,融合 IT AIOps、金融垂直与通用 Agent 三轨能力。为香港与东南亚的银行、券商资管、保险、虚拟资产、家族办公室、金融科技,以及他们身后 7×24 守护核心系统的运维团队,提供可观测、可审计、可监管复核的数字员工平台。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#cta"><span data-i18n="hero.cta.consult">预约方案咨询</span> <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
+        <a class="btn btn-ghost" href="#platform"><span data-i18n="hero.cta.platform">查看产品平台</span> <i data-lucide="layers" style="width:16px;height:16px"></i></a>
+        <a class="btn btn-ghost" href="#cta" data-i18n="hero.cta.whitepaper">下载白皮书</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="num">75%+</div><div class="label" data-i18n-html data-i18n="hero.kpi1.label">香港金融机构已落地或试点 GenAI<br/>(HKIMR 2025)</div></div>
+        <div class="kpi"><div class="num">↓80%</div><div class="label" data-i18n-html data-i18n="hero.kpi2.label">AIOps Agent 告警噪声压减<br/>(同业基准)</div></div>
+        <div class="kpi"><div class="num">USD 1Bn+</div><div class="label" data-i18n-html data-i18n="hero.kpi3.label">DBS 单一银行 AI 价值预期 (2025)<br/>港新 AI 红利显现</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="orb"></div>
+      <div class="diagram">
+        <div>
+          <div class="diag-label" data-i18n="hero.diag.channels">Channels · 渠道</div>
+          <div class="diag-row">
+            <span class="diag-pill">Mobile / Web</span>
+            <span class="diag-pill active">RM / SRE Workstation</span>
+            <span class="diag-pill">WhatsApp / WeChat</span>
+            <span class="diag-pill">Voice / IM</span>
+          </div>
+          <div class="diag-line"></div>
+          <div class="diag-label" data-i18n="hero.diag.orchestration">Multi-Agent Orchestration</div>
+          <div class="diag-row">
+            <span class="diag-pill active">Manager Agent</span>
+            <span class="diag-pill active">AIOps Agent</span>
+            <span class="diag-pill">KYC Agent</span>
+            <span class="diag-pill">Research Agent</span>
+            <span class="diag-pill">Compliance Agent</span>
+          </div>
+          <div class="diag-line"></div>
+        </div>
+        <div class="diag-core"><i data-lucide="zap" style="width:18px;height:18px"></i> Di-Matrix · AI Hub</div>
+        <div>
+          <div class="diag-line"></div>
+          <div class="diag-label" data-i18n-html data-i18n="hero.diag.models">Models &amp; Knowledge</div>
+          <div class="diag-row">
+            <span class="diag-pill">Claude</span>
+            <span class="diag-pill">GPT-4o</span>
+            <span class="diag-pill active">Qwen / DeepSeek</span>
+            <span class="diag-pill">HKGAI V1</span>
+            <span class="diag-pill">Mistral</span>
+          </div>
+          <div class="diag-line"></div>
+          <div class="diag-label" data-i18n-html data-i18n="hero.diag.systems">Enterprise &amp; IT Systems</div>
+          <div class="diag-row">
+            <span class="diag-pill">Core Banking</span>
+            <span class="diag-pill">CRM</span>
+            <span class="diag-pill">APM / Logs / Traces</span>
+            <span class="diag-pill active">CMDB / ITSM</span>
+            <span class="diag-pill">OMS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="container trust-grid">
+    <div class="trust-label" data-i18n="trust.label">Aligned with Regulators</div>
+    <div class="trust-logos">
+      <span>HKMA</span><span>SFC</span><span>HKIA</span><span>MPFA</span><span>PCPD</span><span>MAS</span><span>IMDA</span><span>BNM</span>
+    </div>
+  </div>
+</div>
+
+<section id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="platform.eyebrow">Platform · 平台三轨</span>
+      <h2><span data-i18n="platform.title.pre">一个 Agent 平台,</span><span class="grad" data-i18n="platform.title.hi">三条业务主线</span></h2>
+      <p class="section-sub" data-i18n="platform.sub">通用 Agent 提升跨部门效率;IT AIOps Agent 把鼎茂深耕多年的运维 know-how 转化为 7×24 数字值班员;金融垂直 Agent 注入合规审查、KYC、投研、理赔等行业能力。三条主线共享同一座 AI 中枢（Agentic OS）底座,统一治理、统一计费、统一审计。</p>
+    </div>
+    <div id="capabilities" class="cap-grid reveal">
+
+      <div class="cap-col">
+        <div class="tag">Track A · Universal Agents</div>
+        <h3 data-i18n="track.a.title">通用型数字员工</h3>
+        <p class="desc" data-i18n="track.a.desc">面向 HR、IT、客服、销售与知识管理的开箱即用 Agent,与 Microsoft 365、Salesforce、ServiceNow、企业微信、Slack、Lark 无缝集成。</p>
+        <div class="cap-list">
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="headset"></i></div><div><h4 data-i18n="track.a.i1.t">智能客服 Agent</h4><p data-i18n="track.a.i1.p">多语种 (中、英、繁中、粤、马来、印尼、泰、越) 实时转写、知识检索、工单生成。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="users"></i></div><div><h4 data-i18n="track.a.i2.t">HR / IT Helpdesk</h4><p data-i18n="track.a.i2.p">政策问答、入职 / 报销 / IT 申请,内嵌审批回路与日志审计。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="book-open"></i></div><div><h4 data-i18n="track.a.i3.t">知识管理 Agent</h4><p data-i18n="track.a.i3.p">Agentic RAG 处理产品手册、内部章则、监管法规;支持文件级权限继承。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="target"></i></div><div><h4 data-i18n="track.a.i4.t">销售线索 Agent</h4><p data-i18n="track.a.i4.p">线索打分、外呼脚本、个性化推送,与 CRM 双向联动。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="workflow"></i></div><div><h4 data-i18n="track.a.i5.t">流程自动化 (Agentic RPA)</h4><p data-i18n="track.a.i5.p">RPA + LLM:跨系统操作、发票核对、对账、邮件分流。</p></div></div>
+        </div>
+      </div>
+
+      <div class="cap-col feature">
+        <div class="tag">Track B · IT AIOps Agents</div>
+        <h3 data-i18n="track.b.title">IT 运维数字员工</h3>
+        <p class="desc" data-i18n="track.b.desc">把鼎茂多年沉淀的 AIOps、日志审计与告警治理能力,转化为可 7×24 值守的 Agent 团队。从感知 → 定位 → 处置 → 复盘,全链路压缩 MTTR。</p>
+        <div class="cap-list">
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="activity"></i></div><div><h4 data-i18n="track.b.i1.t">可观测性 Agent</h4><p data-i18n="track.b.i1.p">统一接入指标 / 日志 / 链路 / 事件,异常检测、指标聚类、容量预测,自动汇总每日健康简报。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="bell-ring"></i></div><div><h4 data-i18n="track.b.i2.t">告警治理 Agent</h4><p data-i18n="track.b.i2.p">告警降噪、合并、关联、分派;配合知识库自动给出处置建议,典型场景压减告警量 80%+。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="search-code"></i></div><div><h4 data-i18n="track.b.i3.t">根因分析 Agent (RCA)</h4><p data-i18n="track.b.i3.p">跨指标 / 日志 / Trace / 拓扑联合推理,分钟级输出故障假设链与影响范围,可解释、可回放。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="wrench"></i></div><div><h4 data-i18n="track.b.i4.t">故障自愈 Agent</h4><p data-i18n="track.b.i4.p">沿用 Runbook + 工具调用 (重启、扩容、切流、回滚),带 HITL 审批与全流程审计。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="git-branch"></i></div><div><h4 data-i18n="track.b.i5.t">变更影响 Agent</h4><p data-i18n="track.b.i5.p">变更前预演爆炸半径,变更后回归对比,配合 CMDB / 配置基线给出风险打分。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="terminal"></i></div><div><h4 data-i18n="track.b.i6.t">SRE / Ops Copilot</h4><p data-i18n="track.b.i6.p">值班助手:自然语言查 Grafana / ELK / SkyWalking,生成事故报告草稿与复盘 (Postmortem)。</p></div></div>
+        </div>
+      </div>
+
+      <div class="cap-col">
+        <div class="tag">Track C · Financial Vertical</div>
+        <h3 data-i18n="track.c.title">金融垂直数字员工</h3>
+        <p class="desc" data-i18n="track.c.desc">把 RM、KYC 分析师、初级研究员、核保员、合规专员、家族办公室助理等岗位的标准化部分,数字化为可观测、可审计、可监管复核的 Agent。</p>
+        <div class="cap-list">
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="briefcase"></i></div><div><h4 data-i18n="track.c.i1.t">RM / 客户经理助手</h4><p data-i18n="track.c.i1.p">客户 360°画像、KYC 资料聚合、产品适配性 (suitability) 提示、合规话术。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="shield-check"></i></div><div><h4 data-i18n="track.c.i2.t">KYC / AML Agent</h4><p data-i18n="track.c.i2.p">对应 HKMA 2024.09 通函要求,对照可疑活动监测指标,自动生成可解释报告。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="line-chart"></i></div><div><h4 data-i18n="track.c.i3.t">投研助理 Agent</h4><p data-i18n="track.c.i3.p">研报生成、电话会议摘要、组合归因,内置 SFC 2024.11 通函合规约束。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="file-search"></i></div><div><h4 data-i18n="track.c.i4.t">理赔 / 核保 Agent</h4><p data-i18n="track.c.i4.p">单据 OCR + 多模态解读、风险评分、自动结案推荐,内嵌 FEAT 公平性评估。</p></div></div>
+          <div class="cap-item"><div class="cap-icon"><i data-lucide="link-2"></i></div><div><h4 data-i18n="track.c.i5.t">链上情报 Agent</h4><p data-i18n="track.c.i5.p">面向 VATP / 稳定币:Travel Rule、地址聚类、市场情报、监管报送。</p></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="industries.eyebrow">Industries · 行业方案</span>
+      <h2><span data-i18n="industries.title.pre">针对每个金融场景,</span><span class="grad" data-i18n="industries.title.hi">交付一支数字团队</span></h2>
+      <p class="section-sub" data-i18n="industries.sub">不只是模型,而是 Agent + 流程 + 监管视图的端到端方案。所有行业方案默认配套 IT AIOps Agent 守护底层系统稳定。</p>
+    </div>
+    <div class="ind-grid reveal">
+      <div class="ind-card"><div class="ind-emoji"><i data-lucide="landmark"></i></div><h3 data-i18n="ind.banking.t">银行 · Banking</h3><p data-i18n="ind.banking.p">对私 RM 助手、对公客户尽调、信贷审查文档生成、客服与外呼、AML 监测;支持 HKMA Sandbox / Sandbox++ 验证流程。</p><div class="ind-tags"><span class="ind-tag">RM Copilot</span><span class="ind-tag">Credit Memo</span><span class="ind-tag">AML</span><span class="ind-tag">Customer Care</span></div></div>
+      <div class="ind-card"><div class="ind-emoji"><i data-lucide="trending-up"></i></div><h3 data-i18n="ind.broker.t">券商 / 资管</h3><p data-i18n="ind.broker.p">研报与电话会摘要、组合归因、客户报告自动化、销售对话合规审查;与 SFC LC 责任人监督要求 (Core Principle 1) 内嵌对接。</p><div class="ind-tags"><span class="ind-tag">Research</span><span class="ind-tag">Compliance Review</span><span class="ind-tag">Client Reporting</span></div></div>
+      <div class="ind-card"><div class="ind-emoji"><i data-lucide="shield"></i></div><h3 data-i18n="ind.insurance.t">保险 · Insurance</h3><p data-i18n="ind.insurance.p">核保 Agent、理赔 Agent、保单解读、代理人助理;面向 IA 即将出台的保险业 AI 框架与 MAS MindForge Phase 2 输出。</p><div class="ind-tags"><span class="ind-tag">Underwriting</span><span class="ind-tag">Claims</span><span class="ind-tag">Agent Copilot</span></div></div>
+      <div class="ind-card"><div class="ind-emoji"><i data-lucide="bitcoin"></i></div><h3 data-i18n="ind.crypto.t">虚拟资产 / Web3</h3><p data-i18n="ind.crypto.p">面向 VATP、稳定币发行人、ETF / RWA tokenization:链上情报、Travel Rule 监测、市场情报写作、客户尽调;契合 SFC ASPIRe 路线图。</p><div class="ind-tags"><span class="ind-tag">On-chain Intel</span><span class="ind-tag">Travel Rule</span><span class="ind-tag">Stablecoin Ops</span></div></div>
+      <div class="ind-card"><div class="ind-emoji"><i data-lucide="home"></i></div><h3 data-i18n="ind.fo.t">家族办公室</h3><p data-i18n="ind.fo.p">跨币种、跨币源、跨代际的资产记账与税务规划;next-gen 友好的中英双语投资问答与 ESG / 数字资产分析。匹配 InvestHK 与 FSTB 政策红利。</p><div class="ind-tags"><span class="ind-tag">Wealth Reporting</span><span class="ind-tag">Tax Planning</span><span class="ind-tag">Next-Gen UX</span></div></div>
+      <div class="ind-card"><div class="ind-emoji"><i data-lucide="server-cog"></i></div><h3 data-i18n="ind.fintech.t">金融科技 / 数字银行 IT</h3><p data-i18n="ind.fintech.p">面向 Mox、ZA、WeLab、Trust Bank、Tonik 等数字银行的科技中心:AIOps 运维数字员工、CX 自动化、风控规则演进、跨境合规与多语本地化。</p><div class="ind-tags"><span class="ind-tag">AIOps</span><span class="ind-tag">CX Automation</span><span class="ind-tag">Cross-border</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="arch.eyebrow">Architecture · 技术架构</span>
+      <h2><span data-i18n="arch.title.pre">以</span> <span class="grad" data-i18n="arch.title.hi">AI 中枢</span><span data-i18n="arch.title.suf">（Agentic OS）为底座的 Agent 平台</span></h2>
+      <p class="section-sub" data-i18n="arch.sub">多模型、多 Agent、多渠道、多数据源,通过统一 AI 中枢进行模型路由、Token 计费、PII 脱敏、Prompt Injection 防护与全链路追溯。AIOps、金融与通用 Agent 共用一套底座与一套合规视图。</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch-stack">
+        <div class="arch-layer"><div class="name">CHANNELS<small data-i18n="arch.l.channels.s">触达层</small></div><div class="arch-pills"><span class="arch-pill">Web / App</span><span class="arch-pill">WhatsApp / WeChat</span><span class="arch-pill">Voice / Call Center</span><span class="arch-pill">RM / Trader / SRE Workstation</span><span class="arch-pill">Email / Teams / IM</span></div></div>
+        <div class="arch-layer"><div class="name">AGENTS<small data-i18n="arch.l.agents.s">多 Agent 协作</small></div><div class="arch-pills"><span class="arch-pill">Manager</span><span class="arch-pill">AIOps Workers</span><span class="arch-pill">Financial Workers</span><span class="arch-pill">Universal Workers</span><span class="arch-pill">HITL Reviewer</span><span class="arch-pill">LangGraph / AutoGen</span></div></div>
+        <div class="arch-layer"><div class="name">TOOLING<small data-i18n="arch.l.tooling.s">工具与 MCP</small></div><div class="arch-pills"><span class="arch-pill">MCP Servers</span><span class="arch-pill">Skills Registry</span><span class="arch-pill">Sandboxed Code</span><span class="arch-pill">Runbook Executor</span><span class="arch-pill">External APIs</span></div></div>
+        <div class="arch-layer highlight"><div class="name">AGENTIC OS<small data-i18n="arch.l.gateway.s">Di-Matrix 核心底座</small></div><div class="arch-pills"><span class="arch-pill">Model Router</span><span class="arch-pill">Quota / Cost</span><span class="arch-pill">PII Mask</span><span class="arch-pill">Prompt Firewall</span><span class="arch-pill">Tracing</span><span class="arch-pill">Audit Log</span></div></div>
+        <div class="arch-layer"><div class="name">MODELS<small data-i18n="arch.l.models.s">多模型路由</small></div><div class="arch-pills"><span class="arch-pill">Claude</span><span class="arch-pill">GPT-4o</span><span class="arch-pill">Gemini</span><span class="arch-pill">Qwen</span><span class="arch-pill">DeepSeek</span><span class="arch-pill">HKGAI V1</span><span class="arch-pill">Mistral (private)</span></div></div>
+        <div class="arch-layer"><div class="name">KNOWLEDGE<small data-i18n="arch.l.knowledge.s">Agentic RAG</small></div><div class="arch-pills"><span class="arch-pill">Vector DB</span><span class="arch-pill">Knowledge Graph</span><span class="arch-pill">Doc Pipeline</span><span class="arch-pill">Re-ranking</span><span class="arch-pill">Runbook Library</span></div></div>
+        <div class="arch-layer"><div class="name">SYSTEMS<small data-i18n="arch.l.systems.s">业务与 IT 系统</small></div><div class="arch-pills"><span class="arch-pill">Core Banking (T24 / Finacle)</span><span class="arch-pill">CRM (Salesforce / Avaloq)</span><span class="arch-pill">Risk / KYC</span><span class="arch-pill">OMS / EMS</span><span class="arch-pill">APM (SkyWalking / Datadog)</span><span class="arch-pill">Logs (ELK / Splunk)</span><span class="arch-pill">CMDB / ITSM</span><span class="arch-pill">On-chain</span></div></div>
+        <div class="arch-layer"><div class="name">DEPLOY<small data-i18n="arch.l.deploy.s">部署与算力</small></div><div class="arch-pills"><span class="arch-pill">On-Premise</span><span class="arch-pill">Private Cloud</span><span class="arch-pill">HK Cyberport AISC</span><span class="arch-pill">SG / MY / ID Region</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compliance">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n-html data-i18n="compliance.eyebrow">Compliance &amp; Governance · 合规与治理</span>
+      <h2><span data-i18n="compliance.title.pre">把监管要求,</span><span class="grad" data-i18n="compliance.title.hi">写进每一次 Agent 调用</span></h2>
+      <p class="section-sub" data-i18n="compliance.sub">从 HKMA Sandbox++、SFC AI 通函,到 MAS FEAT / Veritas / MindForge,我们将合规检查清单内嵌入 AI 中枢,使每一次推理、每一次工具调用、每一次人机交接都可追溯、可解释、可监管复核。</p>
+    </div>
+    <div class="comp-grid reveal">
+      <div class="comp-list">
+        <div class="comp-item"><div class="reg">HKMA</div><div><h4 data-i18n="comp.hkma.t">GenAI 客户面向应用 + AI for ML/TF (2024)</h4><p data-i18n="comp.hkma.p">对应 opt-out / 人工接管 / 持续输出监测要求,内嵌人机交接与异常告警;支持参与 GenAI Sandbox 与 Sandbox++ 实验。</p></div></div>
+        <div class="comp-item"><div class="reg">SFC</div><div><h4 data-i18n="comp.sfc.t">LC 使用 GenAI 语言模型通函 (2024.11)</h4><p data-i18n="comp.sfc.p">覆盖 4 大原则:senior management 监督、模型风险管理、网络安全、数据治理;高风险用例 (如投资建议) 自动归入 Tier-1 严管模板。</p></div></div>
+        <div class="comp-item"><div class="reg">HKIA</div><div><h4 data-i18n="comp.hkia.t">保险业 AI 框架 (草拟中)</h4><p data-i18n="comp.hkia.p">核保、理赔、销售合规审查 Agent 预置可解释字段、决策溯源与重审通道。</p></div></div>
+        <div class="comp-item"><div class="reg">PCPD</div><div><h4 data-i18n="comp.pcpd.t">GenAI 个人资料指引 + 员工使用清单 (2024–25)</h4><p data-i18n="comp.pcpd.p">内置 PII 脱敏、内容标签 / 水印、AI Incident Response Plan 模板。</p></div></div>
+        <div class="comp-item"><div class="reg">MAS</div><div><h4 data-i18n="comp.mas.t">FEAT + Veritas + MindForge + AI Risk Mgmt 指引 (2025.11)</h4><p data-i18n="comp.mas.p">开箱即用的 FEAT 评估报告、AI Inventory、Lifecycle Controls;支持 12 个月过渡期合规验收。</p></div></div>
+        <div class="comp-item"><div class="reg">PRC</div><div><h4 data-i18n="comp.prc.t">《生成式人工智能服务管理暂行办法》</h4><p data-i18n="comp.prc.p">跨境数据出境标准合同 / 安全评估流程,与 HK / ASEAN 合规挂钩。</p></div></div>
+      </div>
+      <aside class="residency">
+        <h3 data-i18n="residency.title">跨境数据驻留地图</h3>
+        <p class="sub" data-i18n="residency.sub">三地三驻留 (PRC ⇄ HK ⇄ ASEAN),数据与模型可分别选择驻留区域,满足不同监管口径。</p>
+        <div class="region-row"><div class="name"><span data-i18n="residency.hk.n">Hong Kong</span><small data-i18n="residency.hk.s">HKMA / SFC / IA / MPFA / PCPD</small></div><span class="status" data-i18n="residency.status.resident">Resident</span></div>
+        <div class="region-row"><div class="name"><span data-i18n="residency.sg.n">Singapore</span><small data-i18n="residency.sg.s">MAS / IMDA / PDPC</small></div><span class="status" data-i18n="residency.status.resident">Resident</span></div>
+        <div class="region-row"><div class="name"><span data-i18n="residency.cn.n">Mainland China</span><small data-i18n="residency.cn.s">CAC / 工信部 / 网信办</small></div><span class="status" data-i18n="residency.status.resident">Resident</span></div>
+        <div class="region-row"><div class="name"><span data-i18n="residency.my.n">Malaysia / Indonesia</span><small data-i18n="residency.my.s">BNM · OJK · BI</small></div><span class="status" data-i18n="residency.status.available">Available</span></div>
+        <div class="region-row"><div class="name"><span data-i18n="residency.th.n">Thailand / Vietnam / PH</span><small data-i18n="residency.th.s">BoT · SBV · BSP</small></div><span class="status" data-i18n="residency.status.available">Available</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="cases.eyebrow">Use Cases · 应用场景</span>
+      <h2><span data-i18n="cases.title.pre">已被验证的</span> <span class="grad" data-i18n="cases.title.hi">数字员工实践</span></h2>
+      <p class="section-sub" data-i18n="cases.sub">下列脱敏案例参考香港、新加坡及亚太市场的同业公开实践与鼎茂客户落地经验。</p>
+    </div>
+    <div class="case-grid reveal">
+
+      <div class="case-card">
+        <div class="case-meta"><span class="case-sector" data-i18n="case.aiops.sector">AIOps · Tier-1 Bank</span><span class="case-region" data-i18n="case.aiops.region">HK / SH</span></div>
+        <h3 data-i18n="case.aiops.t">金融核心系统的根因分析与告警治理 Agent</h3>
+        <p data-i18n="case.aiops.p">接入交易、风控、清结算系统的指标 / 日志 / Trace 与 CMDB,跨域联合推理,在分钟级内输出涉及多个微服务的故障假设链与影响范围,显著缩短 SRE 响应时长。</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="v">↓80%</div><div class="l" data-i18n="case.aiops.m1l">告警噪声</div></div>
+          <div class="case-metric"><div class="v">&lt;3min</div><div class="l" data-i18n="case.aiops.m2l">P99 RCA 时间</div></div>
+          <div class="case-metric"><div class="v">7×24</div><div class="l" data-i18n="case.aiops.m3l">数字值班</div></div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta"><span class="case-sector" data-i18n="case.bank.sector">Tier-1 Bank · 商业银行</span><span class="case-region" data-i18n="case.bank.region">HK</span></div>
+        <h3 data-i18n="case.bank.t">面向商业银行客户的 GenAI 网站对话 Agent</h3>
+        <p data-i18n="case.bank.p">在 HKMA GenAI Sandbox 框架下完成 PoC,涵盖账务查询、产品引导与服务请求生成,具备人机交接与持续输出监测。</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="v">~100%</div><div class="l" data-i18n="case.bank.m1l">摘要 / 转写准确率</div></div>
+          <div class="case-metric"><div class="v">↓20%</div><div class="l" data-i18n="case.bank.m2l">通话时长</div></div>
+          <div class="case-metric"><div class="v">+23%</div><div class="l" data-i18n="case.bank.m3l">CSAT</div></div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta"><span class="case-sector" data-i18n="case.am.sector">Asset Manager · 资管</span><span class="case-region" data-i18n="case.am.region">HK / SG</span></div>
+        <h3 data-i18n="case.am.t">投研助理 Agent + 合规审查</h3>
+        <p data-i18n="case.am.p">基金经理日常研报生成、电话会议摘要、组合归因报告;销售互动话术内置 SFC / MAS 合规规则,自动出具可审计的合规结论。</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="v">↓60%</div><div class="l" data-i18n="case.am.m1l">研报草稿耗时</div></div>
+          <div class="case-metric"><div class="v">100%</div><div class="l" data-i18n="case.am.m2l">合规话术覆盖</div></div>
+          <div class="case-metric"><div class="v">3x</div><div class="l" data-i18n="case.am.m3l">客户报告输出</div></div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta"><span class="case-sector" data-i18n="case.ins.sector">Insurer · 保险</span><span class="case-region" data-i18n="case.ins.region">SG</span></div>
+        <h3 data-i18n="case.ins.t">核保 + 理赔 Agent</h3>
+        <p data-i18n="case.ins.p">多模态单据解读 (PDF / 图片 / 邮件),接入 FEAT / Veritas 公平性评估,关键决策仍由核保 / 理赔专员复核。</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="v">↓45%</div><div class="l" data-i18n="case.ins.m1l">人工复核工时</div></div>
+          <div class="case-metric"><div class="v">↑18pp</div><div class="l" data-i18n="case.ins.m2l">首次结案率</div></div>
+          <div class="case-metric"><div class="v">FEAT</div><div class="l" data-i18n="case.ins.m3l">合规报告自动出具</div></div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta"><span class="case-sector" data-i18n="case.vatp.sector">VATP · 虚拟资产</span><span class="case-region" data-i18n="case.vatp.region">HK</span></div>
+        <h3 data-i18n="case.vatp.t">链上情报 + Travel Rule Agent</h3>
+        <p data-i18n="case.vatp.p">面向 SFC ASPIRe / VASP 牌照运营人:实时地址聚类、风险评分、Travel Rule 数据交换、可疑活动报送 (STR) 草稿。</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="v">7×24</div><div class="l" data-i18n="case.vatp.m1l">监测覆盖</div></div>
+          <div class="case-metric"><div class="v">↓70%</div><div class="l" data-i18n="case.vatp.m2l">人工筛查工作量</div></div>
+          <div class="case-metric"><div class="v">100%</div><div class="l" data-i18n="case.vatp.m3l">SFC 报送可追溯</div></div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta"><span class="case-sector" data-i18n="case.fo.sector">Family Office · 家族办公室</span><span class="case-region" data-i18n="case.fo.region">HK</span></div>
+        <h3 data-i18n="case.fo.t">下一代友好的财富 Agent</h3>
+        <p data-i18n="case.fo.p">多币种、多托管行、多代际报告自动化;接入数字资产、私募信贷、ESG 数据;符合 2026 香港 SFO 税务优惠扩大范围。</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="v">5x</div><div class="l" data-i18n="case.fo.m1l">月度报告生成</div></div>
+          <div class="case-metric"><div class="v">3 lang</div><div class="l" data-i18n="case.fo.m2l">中 / 英 / 繁中</div></div>
+          <div class="case-metric"><div class="v">Audit</div><div class="l" data-i18n="case.fo.m3l">税务事务可溯源</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about reveal">
+      <div class="about-grid">
+        <div>
+          <span class="section-eyebrow" data-i18n="about.eyebrow">About · 关于鼎茂</span>
+          <h2><span data-i18n="about.title.l1">香港,是我们走向</span><br/><span class="grad" data-i18n="about.title.hi">国际市场的桥头堡</span></h2>
+          <p data-i18n="about.p1">Di-Matrix Hong Kong 是鼎茂科技集团 (Di-Matrix Group) 的国际业务总部。集团母公司上海鼎茂深耕 AIOps、智能日志审计、Di-Alert、Di-SOC 等能力,服务建设银行、上银基金、日月光半导体等大型客户;di-matrix.ai 则在 AI 中枢（Agentic OS）与 Agent 基础设施侧持续投入。</p>
+          <p data-i18n="about.p2">我们把工业级运维 + 金融级合规 + 国际化部署三种基因带入香港,聚焦数字员工 Agents,服务香港、新加坡、马来西亚、印尼、泰国、越南、菲律宾的金融机构与跨国总部 IT 中心。</p>
+          <a class="btn btn-primary" href="#cta" style="margin-top:18px"><span data-i18n="about.cta">联系业务团队</span> <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
+        </div>
+        <div class="synergy">
+          <div class="synergy-item"><div class="num">01</div><div><h4 data-i18n="syn.1.t">上海鼎茂 · AIOps 基因</h4><p data-i18n="syn.1.p">核心银行 AIOps、日志审计、告警治理 — 把工业级运维操作系统经验注入 Agent 平台。</p></div></div>
+          <div class="synergy-item"><div class="num">02</div><div><h4 data-i18n="syn.2.t">di-matrix.ai · AI 中枢</h4><p data-i18n="syn.2.p">多模型路由、私有化模型服务、Token 计费与可观测性,支撑 Agent 平台底座。</p></div></div>
+          <div class="synergy-item"><div class="num">03</div><div><h4 data-i18n="syn.3.t">金融与企业 IT 实战</h4><p data-i18n="syn.3.p">沉淀自服务大型银行、基金、半导体客户的合规、风控与运维实战 know-how,直接转化为 Agent 能力。</p></div></div>
+          <div class="synergy-item"><div class="num">04</div><div><h4 data-i18n="syn.4.t">Hong Kong · 国际桥头堡</h4><p data-i18n="syn.4.p">香港作为 IFC + GBA 双枢纽,链接中国大陆与东南亚 / 中东 / 欧美机构客户。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" style="padding-top:0">
+  <div class="container">
+    <div class="cta-section reveal">
+      <span class="section-eyebrow" data-i18n="cta.eyebrow">Get Started · 即刻开始</span>
+      <h2><span data-i18n="cta.title.l1">为您的机构,</span><br/><span data-i18n="cta.title.l2">构建第一支</span> <span class="grad" data-i18n="cta.title.hi">数字员工团队</span></h2>
+      <p data-i18n="cta.p">30 分钟咨询电话 + 2 周可行性评估 + 6 周 Pilot:我们与您共同定义首批 Agent (业务或 AIOps)、合规边界与价值衡量指标。</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:hk@di-matrix.ai"><span data-i18n="cta.consult">预约方案咨询</span> <i data-lucide="calendar" style="width:16px;height:16px"></i></a>
+        <a class="btn btn-ghost" href="mailto:hk@di-matrix.ai?subject=Whitepaper Request"><span data-i18n="cta.whitepaper">下载 Agent 白皮书</span> <i data-lucide="download" style="width:16px;height:16px"></i></a>
+        <a class="btn btn-ghost" href="mailto:partners@di-matrix.ai"><span data-i18n="cta.partner">商务合作</span> <i data-lucide="handshake" style="width:16px;height:16px"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col foot-about">
+        <div class="logo"><span class="logo-mark"></span><span class="logo-text">Di-Matrix Hong Kong<small>Digital Workforce Platform</small></span></div>
+        <p data-i18n-html data-i18n="footer.about.p">为香港与东南亚金融机构与企业 IT 团队打造的数字员工 Agents 平台。Aligned with HKMA, SFC, IA, MAS &amp; PCPD.</p>
+      </div>
+      <div class="foot-col"><h5 data-i18n="footer.h.platform">Platform</h5><ul><li><a href="#capabilities" data-i18n="footer.l.universal">通用 Agents</a></li><li><a href="#capabilities" data-i18n="footer.l.aiops">IT AIOps Agents</a></li><li><a href="#capabilities" data-i18n="footer.l.financial">金融垂直 Agents</a></li><li><a href="#architecture" data-i18n="footer.l.gateway">AI 中枢</a></li><li><a href="#compliance" data-i18n="footer.l.compliance">合规与治理</a></li></ul></div>
+      <div class="foot-col"><h5 data-i18n="footer.h.industries">Industries</h5><ul><li><a href="#industries" data-i18n="ind.banking.t">银行 · Banking</a></li><li><a href="#industries" data-i18n="ind.broker.t">券商 / 资管</a></li><li><a href="#industries" data-i18n="ind.insurance.t">保险 · Insurance</a></li><li><a href="#industries" data-i18n="ind.crypto.t">虚拟资产 / Web3</a></li><li><a href="#industries" data-i18n="ind.fo.t">家族办公室</a></li><li><a href="#industries" data-i18n="ind.fintech.t">金融科技 / 数字银行 IT</a></li></ul></div>
+      <div class="foot-col"><h5 data-i18n="footer.h.company">Company</h5><ul><li><a href="#about" data-i18n="footer.l.about">关于我们</a></li><li><a href="https://www.di-matrix.com" target="_blank" data-i18n="footer.l.shanghai">Di-Matrix 上海</a></li><li><a href="#cta" data-i18n="footer.l.contact">联系</a></li><li><a href="#cta" data-i18n="footer.l.careers">招聘</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div data-i18n="footer.copyright">© 2026 Di-Matrix Hong Kong Limited. All rights reserved.</div>
+      <div data-i18n="footer.location">Hong Kong · Singapore · Shanghai · Hangzhou</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// =============== i18n dictionary ===============
+const I18N = {"zh":{"meta.title":"Di-Matrix Hong Kong · 数字员工 Agents 平台","meta.description":"鼎茂香港 — 为香港及东南亚金融机构与企业 IT 团队打造的数字员工 Agents 平台。以 AI 中枢（Agentic OS）为底座,融合 IT AIOps、金融垂直与通用 Agent 三轨能力。","logo.subtitle":"Digital Workforce · 数字员工 Agents","nav.platform":"平台","nav.capabilities":"三轨能力","nav.industries":"行业方案","nav.architecture":"技术架构","nav.compliance":"合规","nav.cases":"客户实践","nav.about":"关于","nav.contact":"联系我们","nav.demo":"申请 Demo","hero.eyebrow":"Hong Kong · Powered by Di-Matrix Group","hero.title.l1":"从 IT 到业务,统一交付一支","hero.title.hi":"数字员工 Agents","hero.title.l2":"团队","hero.lead":"以 AI 中枢（Agentic OS）为底座,融合 IT AIOps、金融垂直与通用 Agent 三轨能力。为香港与东南亚的银行、券商资管、保险、虚拟资产、家族办公室、金融科技,以及他们身后 7×24 守护核心系统的运维团队,提供可观测、可审计、可监管复核的数字员工平台。","hero.cta.consult":"预约方案咨询","hero.cta.platform":"查看产品平台","hero.cta.whitepaper":"下载白皮书","hero.kpi1.label":"香港金融机构已落地或试点 GenAI<br/>(HKIMR 2025)","hero.kpi2.label":"AIOps Agent 告警噪声压减<br/>(同业基准)","hero.kpi3.label":"DBS 单一银行 AI 价值预期 (2025)<br/>港新 AI 红利显现","hero.diag.channels":"Channels · 渠道","hero.diag.orchestration":"Multi-Agent Orchestration","hero.diag.models":"Models &amp; Knowledge","hero.diag.systems":"Enterprise &amp; IT Systems","trust.label":"Aligned with Regulators","platform.eyebrow":"Platform · 平台三轨","platform.title.pre":"一个 Agent 平台,","platform.title.hi":"三条业务主线","platform.sub":"通用 Agent 提升跨部门效率;IT AIOps Agent 把鼎茂深耕多年的运维 know-how 转化为 7×24 数字值班员;金融垂直 Agent 注入合规审查、KYC、投研、理赔等行业能力。三条主线共享同一座 AI 中枢（Agentic OS）底座,统一治理、统一计费、统一审计。","track.a.title":"通用型数字员工","track.a.desc":"面向 HR、IT、客服、销售与知识管理的开箱即用 Agent,与 Microsoft 365、Salesforce、ServiceNow、企业微信、Slack、Lark 无缝集成。","track.a.i1.t":"智能客服 Agent","track.a.i1.p":"多语种 (中、英、繁中、粤、马来、印尼、泰、越) 实时转写、知识检索、工单生成。","track.a.i2.t":"HR / IT Helpdesk","track.a.i2.p":"政策问答、入职 / 报销 / IT 申请,内嵌审批回路与日志审计。","track.a.i3.t":"知识管理 Agent","track.a.i3.p":"Agentic RAG 处理产品手册、内部章则、监管法规;支持文件级权限继承。","track.a.i4.t":"销售线索 Agent","track.a.i4.p":"线索打分、外呼脚本、个性化推送,与 CRM 双向联动。","track.a.i5.t":"流程自动化 (Agentic RPA)","track.a.i5.p":"RPA + LLM:跨系统操作、发票核对、对账、邮件分流。","track.b.title":"IT 运维数字员工","track.b.desc":"把鼎茂多年沉淀的 AIOps、日志审计与告警治理能力,转化为可 7×24 值守的 Agent 团队。从感知 → 定位 → 处置 → 复盘,全链路压缩 MTTR。","track.b.i1.t":"可观测性 Agent","track.b.i1.p":"统一接入指标 / 日志 / 链路 / 事件,异常检测、指标聚类、容量预测,自动汇总每日健康简报。","track.b.i2.t":"告警治理 Agent","track.b.i2.p":"告警降噪、合并、关联、分派;配合知识库自动给出处置建议,典型场景压减告警量 80%+。","track.b.i3.t":"根因分析 Agent (RCA)","track.b.i3.p":"跨指标 / 日志 / Trace / 拓扑联合推理,分钟级输出故障假设链与影响范围,可解释、可回放。","track.b.i4.t":"故障自愈 Agent","track.b.i4.p":"沿用 Runbook + 工具调用 (重启、扩容、切流、回滚),带 HITL 审批与全流程审计。","track.b.i5.t":"变更影响 Agent","track.b.i5.p":"变更前预演爆炸半径,变更后回归对比,配合 CMDB / 配置基线给出风险打分。","track.b.i6.t":"SRE / Ops Copilot","track.b.i6.p":"值班助手:自然语言查 Grafana / ELK / SkyWalking,生成事故报告草稿与复盘 (Postmortem)。","track.c.title":"金融垂直数字员工","track.c.desc":"把 RM、KYC 分析师、初级研究员、核保员、合规专员、家族办公室助理等岗位的标准化部分,数字化为可观测、可审计、可监管复核的 Agent。","track.c.i1.t":"RM / 客户经理助手","track.c.i1.p":"客户 360°画像、KYC 资料聚合、产品适配性 (suitability) 提示、合规话术。","track.c.i2.t":"KYC / AML Agent","track.c.i2.p":"对应 HKMA 2024.09 通函要求,对照可疑活动监测指标,自动生成可解释报告。","track.c.i3.t":"投研助理 Agent","track.c.i3.p":"研报生成、电话会议摘要、组合归因,内置 SFC 2024.11 通函合规约束。","track.c.i4.t":"理赔 / 核保 Agent","track.c.i4.p":"单据 OCR + 多模态解读、风险评分、自动结案推荐,内嵌 FEAT 公平性评估。","track.c.i5.t":"链上情报 Agent","track.c.i5.p":"面向 VATP / 稳定币:Travel Rule、地址聚类、市场情报、监管报送。","industries.eyebrow":"Industries · 行业方案","industries.title.pre":"针对每个金融场景,","industries.title.hi":"交付一支数字团队","industries.sub":"不只是模型,而是 Agent + 流程 + 监管视图的端到端方案。所有行业方案默认配套 IT AIOps Agent 守护底层系统稳定。","ind.banking.t":"银行 · Banking","ind.banking.p":"对私 RM 助手、对公客户尽调、信贷审查文档生成、客服与外呼、AML 监测;支持 HKMA Sandbox / Sandbox++ 验证流程。","ind.broker.t":"券商 / 资管","ind.broker.p":"研报与电话会摘要、组合归因、客户报告自动化、销售对话合规审查;与 SFC LC 责任人监督要求 (Core Principle 1) 内嵌对接。","ind.insurance.t":"保险 · Insurance","ind.insurance.p":"核保 Agent、理赔 Agent、保单解读、代理人助理;面向 IA 即将出台的保险业 AI 框架与 MAS MindForge Phase 2 输出。","ind.crypto.t":"虚拟资产 / Web3","ind.crypto.p":"面向 VATP、稳定币发行人、ETF / RWA tokenization:链上情报、Travel Rule 监测、市场情报写作、客户尽调;契合 SFC ASPIRe 路线图。","ind.fo.t":"家族办公室","ind.fo.p":"跨币种、跨币源、跨代际的资产记账与税务规划;next-gen 友好的中英双语投资问答与 ESG / 数字资产分析。匹配 InvestHK 与 FSTB 政策红利。","ind.fintech.t":"金融科技 / 数字银行 IT","ind.fintech.p":"面向 Mox、ZA、WeLab、Trust Bank、Tonik 等数字银行的科技中心:AIOps 运维数字员工、CX 自动化、风控规则演进、跨境合规与多语本地化。","arch.eyebrow":"Architecture · 技术架构","arch.title.pre":"以","arch.title.hi":"AI 中枢","arch.title.suf":"（Agentic OS）为底座的 Agent 平台","arch.sub":"多模型、多 Agent、多渠道、多数据源,通过统一 AI 中枢进行模型路由、Token 计费、PII 脱敏、Prompt Injection 防护与全链路追溯。AIOps、金融与通用 Agent 共用一套底座与一套合规视图。","arch.l.channels.s":"触达层","arch.l.agents.s":"多 Agent 协作","arch.l.tooling.s":"工具与 MCP","arch.l.gateway.s":"Di-Matrix 核心底座","arch.l.models.s":"多模型路由","arch.l.knowledge.s":"Agentic RAG","arch.l.systems.s":"业务与 IT 系统","arch.l.deploy.s":"部署与算力","compliance.eyebrow":"Compliance &amp; Governance · 合规与治理","compliance.title.pre":"把监管要求,","compliance.title.hi":"写进每一次 Agent 调用","compliance.sub":"从 HKMA Sandbox++、SFC AI 通函,到 MAS FEAT / Veritas / MindForge,我们将合规检查清单内嵌入 AI 中枢,使每一次推理、每一次工具调用、每一次人机交接都可追溯、可解释、可监管复核。","comp.hkma.t":"GenAI 客户面向应用 + AI for ML/TF (2024)","comp.hkma.p":"对应 opt-out / 人工接管 / 持续输出监测要求,内嵌人机交接与异常告警;支持参与 GenAI Sandbox 与 Sandbox++ 实验。","comp.sfc.t":"LC 使用 GenAI 语言模型通函 (2024.11)","comp.sfc.p":"覆盖 4 大原则:senior management 监督、模型风险管理、网络安全、数据治理;高风险用例 (如投资建议) 自动归入 Tier-1 严管模板。","comp.hkia.t":"保险业 AI 框架 (草拟中)","comp.hkia.p":"核保、理赔、销售合规审查 Agent 预置可解释字段、决策溯源与重审通道。","comp.pcpd.t":"GenAI 个人资料指引 + 员工使用清单 (2024–25)","comp.pcpd.p":"内置 PII 脱敏、内容标签 / 水印、AI Incident Response Plan 模板。","comp.mas.t":"FEAT + Veritas + MindForge + AI Risk Mgmt 指引 (2025.11)","comp.mas.p":"开箱即用的 FEAT 评估报告、AI Inventory、Lifecycle Controls;支持 12 个月过渡期合规验收。","comp.prc.t":"《生成式人工智能服务管理暂行办法》","comp.prc.p":"跨境数据出境标准合同 / 安全评估流程,与 HK / ASEAN 合规挂钩。","residency.title":"跨境数据驻留地图","residency.sub":"三地三驻留 (PRC ⇄ HK ⇄ ASEAN),数据与模型可分别选择驻留区域,满足不同监管口径。","residency.hk.n":"Hong Kong","residency.hk.s":"HKMA / SFC / IA / MPFA / PCPD","residency.sg.n":"Singapore","residency.sg.s":"MAS / IMDA / PDPC","residency.cn.n":"Mainland China","residency.cn.s":"CAC / 工信部 / 网信办","residency.my.n":"Malaysia / Indonesia","residency.my.s":"BNM · OJK · BI","residency.th.n":"Thailand / Vietnam / PH","residency.th.s":"BoT · SBV · BSP","residency.status.resident":"Resident","residency.status.available":"Available","cases.eyebrow":"Use Cases · 应用场景","cases.title.pre":"已被验证的","cases.title.hi":"数字员工实践","cases.sub":"下列脱敏案例参考香港、新加坡及亚太市场的同业公开实践与鼎茂客户落地经验。","case.aiops.sector":"AIOps · Tier-1 Bank","case.aiops.region":"HK / SH","case.aiops.t":"金融核心系统的根因分析与告警治理 Agent","case.aiops.p":"接入交易、风控、清结算系统的指标 / 日志 / Trace 与 CMDB,跨域联合推理,在分钟级内输出涉及多个微服务的故障假设链与影响范围,显著缩短 SRE 响应时长。","case.aiops.m1l":"告警噪声","case.aiops.m2l":"P99 RCA 时间","case.aiops.m3l":"数字值班","case.bank.sector":"Tier-1 Bank · 商业银行","case.bank.region":"HK","case.bank.t":"面向商业银行客户的 GenAI 网站对话 Agent","case.bank.p":"在 HKMA GenAI Sandbox 框架下完成 PoC,涵盖账务查询、产品引导与服务请求生成,具备人机交接与持续输出监测。","case.bank.m1l":"摘要 / 转写准确率","case.bank.m2l":"通话时长","case.bank.m3l":"CSAT","case.am.sector":"Asset Manager · 资管","case.am.region":"HK / SG","case.am.t":"投研助理 Agent + 合规审查","case.am.p":"基金经理日常研报生成、电话会议摘要、组合归因报告;销售互动话术内置 SFC / MAS 合规规则,自动出具可审计的合规结论。","case.am.m1l":"研报草稿耗时","case.am.m2l":"合规话术覆盖","case.am.m3l":"客户报告输出","case.ins.sector":"Insurer · 保险","case.ins.region":"SG","case.ins.t":"核保 + 理赔 Agent","case.ins.p":"多模态单据解读 (PDF / 图片 / 邮件),接入 FEAT / Veritas 公平性评估,关键决策仍由核保 / 理赔专员复核。","case.ins.m1l":"人工复核工时","case.ins.m2l":"首次结案率","case.ins.m3l":"合规报告自动出具","case.vatp.sector":"VATP · 虚拟资产","case.vatp.region":"HK","case.vatp.t":"链上情报 + Travel Rule Agent","case.vatp.p":"面向 SFC ASPIRe / VASP 牌照运营人:实时地址聚类、风险评分、Travel Rule 数据交换、可疑活动报送 (STR) 草稿。","case.vatp.m1l":"监测覆盖","case.vatp.m2l":"人工筛查工作量","case.vatp.m3l":"SFC 报送可追溯","case.fo.sector":"Family Office · 家族办公室","case.fo.region":"HK","case.fo.t":"下一代友好的财富 Agent","case.fo.p":"多币种、多托管行、多代际报告自动化;接入数字资产、私募信贷、ESG 数据;符合 2026 香港 SFO 税务优惠扩大范围。","case.fo.m1l":"月度报告生成","case.fo.m2l":"中 / 英 / 繁中","case.fo.m3l":"税务事务可溯源","about.eyebrow":"About · 关于鼎茂","about.title.l1":"香港,是我们走向","about.title.hi":"国际市场的桥头堡","about.p1":"Di-Matrix Hong Kong 是鼎茂科技集团 (Di-Matrix Group) 的国际业务总部。集团母公司上海鼎茂深耕 AIOps、智能日志审计、Di-Alert、Di-SOC 等能力,服务建设银行、上银基金、日月光半导体等大型客户;di-matrix.ai 则在 AI 中枢（Agentic OS）与 Agent 基础设施侧持续投入。","about.p2":"我们把工业级运维 + 金融级合规 + 国际化部署三种基因带入香港,聚焦数字员工 Agents,服务香港、新加坡、马来西亚、印尼、泰国、越南、菲律宾的金融机构与跨国总部 IT 中心。","about.cta":"联系业务团队","syn.1.t":"上海鼎茂 · AIOps 基因","syn.1.p":"核心银行 AIOps、日志审计、告警治理 — 把工业级运维操作系统经验注入 Agent 平台。","syn.2.t":"di-matrix.ai · AI 中枢","syn.2.p":"多模型路由、私有化模型服务、Token 计费与可观测性,支撑 Agent 平台底座。","syn.3.t":"金融与企业 IT 实战","syn.3.p":"沉淀自服务大型银行、基金、半导体客户的合规、风控与运维实战 know-how,直接转化为 Agent 能力。","syn.4.t":"Hong Kong · 国际桥头堡","syn.4.p":"香港作为 IFC + GBA 双枢纽,链接中国大陆与东南亚 / 中东 / 欧美机构客户。","cta.eyebrow":"Get Started · 即刻开始","cta.title.l1":"为您的机构,","cta.title.l2":"构建第一支","cta.title.hi":"数字员工团队","cta.p":"30 分钟咨询电话 + 2 周可行性评估 + 6 周 Pilot:我们与您共同定义首批 Agent (业务或 AIOps)、合规边界与价值衡量指标。","cta.consult":"预约方案咨询","cta.whitepaper":"下载 Agent 白皮书","cta.partner":"商务合作","footer.about.p":"为香港与东南亚金融机构与企业 IT 团队打造的数字员工 Agents 平台。Aligned with HKMA, SFC, IA, MAS &amp; PCPD.","footer.h.platform":"Platform","footer.h.industries":"Industries","footer.h.company":"Company","footer.l.universal":"通用 Agents","footer.l.aiops":"IT AIOps Agents","footer.l.financial":"金融垂直 Agents","footer.l.gateway":"AI 中枢","footer.l.compliance":"合规与治理","footer.l.about":"关于我们","footer.l.shanghai":"Di-Matrix 上海","footer.l.contact":"联系","footer.l.careers":"招聘","footer.copyright":"© 2026 Di-Matrix Hong Kong Limited. All rights reserved.","footer.location":"Hong Kong · Singapore · Shanghai · Hangzhou"},"tc":{"meta.title":"Di-Matrix Hong Kong · 數字員工 Agents 平台","meta.description":"鼎茂香港 — 為香港及東南亞金融機構與企業 IT 團隊打造的數字員工 Agents 平台。以 AI 中樞（Agentic OS）為底座,融合 IT AIOps、金融垂直與通用 Agent 三軌能力。","logo.subtitle":"Digital Workforce · 數字員工 Agents","nav.platform":"平台","nav.capabilities":"三軌能力","nav.industries":"行業方案","nav.architecture":"技術架構","nav.compliance":"合規","nav.cases":"客户實踐","nav.about":"關於","nav.contact":"聯繫我們","nav.demo":"申請 Demo","hero.eyebrow":"Hong Kong · Powered by Di-Matrix Group","hero.title.l1":"從 IT 到業務,統一交付一支","hero.title.hi":"數字員工 Agents","hero.title.l2":"團隊","hero.lead":"以 AI 中樞（Agentic OS）為底座,融合 IT AIOps、金融垂直與通用 Agent 三軌能力。為香港與東南亞的銀行、券商資管、保險、虛擬資產、家族辦公室、金融科技,以及他們身後 7×24 守護核心系統的運維團隊,提供可觀測、可審計、可監管複核的數字員工平台。","hero.cta.consult":"預約方案諮詢","hero.cta.platform":"查看產品平台","hero.cta.whitepaper":"下載白皮書","hero.kpi1.label":"香港金融機構已落地或試點 GenAI<br/>(HKIMR 2025)","hero.kpi2.label":"AIOps Agent 告警噪聲壓減<br/>(同業基準)","hero.kpi3.label":"DBS 單一銀行 AI 價值預期 (2025)<br/>港新 AI 紅利顯現","hero.diag.channels":"Channels · 渠道","hero.diag.orchestration":"Multi-Agent Orchestration","hero.diag.models":"Models &amp; Knowledge","hero.diag.systems":"Enterprise &amp; IT Systems","trust.label":"Aligned with Regulators","platform.eyebrow":"Platform · 平台三軌","platform.title.pre":"一個 Agent 平台,","platform.title.hi":"三條業務主線","platform.sub":"通用 Agent 提升跨部門效率;IT AIOps Agent 把鼎茂深耕多年的運維 know-how 轉化為 7×24 數字值班員;金融垂直 Agent 注入合規審查、KYC、投研、理賠等行業能力。三條主線共享同一座 AI 中樞（Agentic OS）底座,統一治理、統一計費、統一審計。","track.a.title":"通用型數字員工","track.a.desc":"面向 HR、IT、客服、銷售與知識管理的開箱即用 Agent,與 Microsoft 365、Salesforce、ServiceNow、企業微信、Slack、Lark 無縫集成。","track.a.i1.t":"智能客服 Agent","track.a.i1.p":"多語種 (中、英、繁中、粵、馬來、印尼、泰、越) 實時轉寫、知識檢索、工單生成。","track.a.i2.t":"HR / IT Helpdesk","track.a.i2.p":"政策問答、入職 / 報銷 / IT 申請,內嵌審批迴路與日誌審計。","track.a.i3.t":"知識管理 Agent","track.a.i3.p":"Agentic RAG 處理產品手冊、內部章則、監管法規;支持文件級權限繼承。","track.a.i4.t":"銷售線索 Agent","track.a.i4.p":"線索打分、外呼腳本、個性化推送,與 CRM 雙向聯動。","track.a.i5.t":"流程自動化 (Agentic RPA)","track.a.i5.p":"RPA + LLM:跨系統操作、發票核對、對賬、郵件分流。","track.b.title":"IT 運維數字員工","track.b.desc":"把鼎茂多年沉澱的 AIOps、日誌審計與告警治理能力,轉化為可 7×24 值守的 Agent 團隊。從感知 → 定位 → 處置 → 覆盤,全鏈路壓縮 MTTR。","track.b.i1.t":"可觀測性 Agent","track.b.i1.p":"統一接入指標 / 日誌 / 鏈路 / 事件,異常檢測、指標聚類、容量預測,自動彙總每日健康簡報。","track.b.i2.t":"告警治理 Agent","track.b.i2.p":"告警降噪、合併、關聯、分派;配合知識庫自動給出處置建議,典型場景壓減告警量 80%+。","track.b.i3.t":"根因分析 Agent (RCA)","track.b.i3.p":"跨指標 / 日誌 / Trace / 拓撲聯合推理,分鐘級輸出故障假設鏈與影響範圍,可解釋、可回放。","track.b.i4.t":"故障自愈 Agent","track.b.i4.p":"沿用 Runbook + 工具調用 (重啓、擴容、切流、回滾),帶 HITL 審批與全流程審計。","track.b.i5.t":"變更影響 Agent","track.b.i5.p":"變更前預演爆炸半徑,變更後迴歸對比,配合 CMDB / 配置基線給出風險打分。","track.b.i6.t":"SRE / Ops Copilot","track.b.i6.p":"值班助手:自然語言查 Grafana / ELK / SkyWalking,生成事故報告草稿與覆盤 (Postmortem)。","track.c.title":"金融垂直數字員工","track.c.desc":"把 RM、KYC 分析師、初級研究員、核保員、合規專員、家族辦公室助理等崗位的標準化部分,數字化為可觀測、可審計、可監管複核的 Agent。","track.c.i1.t":"RM / 客户經理助手","track.c.i1.p":"客户 360°畫像、KYC 資料聚合、產品適配性 (suitability) 提示、合規話術。","track.c.i2.t":"KYC / AML Agent","track.c.i2.p":"對應 HKMA 2024.09 通函要求,對照可疑活動監測指標,自動生成可解釋報告。","track.c.i3.t":"投研助理 Agent","track.c.i3.p":"研報生成、電話會議摘要、組合歸因,內置 SFC 2024.11 通函合規約束。","track.c.i4.t":"理賠 / 核保 Agent","track.c.i4.p":"單據 OCR + 多模態解讀、風險評分、自動結案推薦,內嵌 FEAT 公平性評估。","track.c.i5.t":"鏈上情報 Agent","track.c.i5.p":"面向 VATP / 穩定幣:Travel Rule、地址聚類、市場情報、監管報送。","industries.eyebrow":"Industries · 行業方案","industries.title.pre":"針對每個金融場景,","industries.title.hi":"交付一支數字團隊","industries.sub":"不只是模型,而是 Agent + 流程 + 監管視圖的端到端方案。所有行業方案默認配套 IT AIOps Agent 守護底層系統穩定。","ind.banking.t":"銀行 · Banking","ind.banking.p":"對私 RM 助手、對公客户盡調、信貸審查文檔生成、客服與外呼、AML 監測;支持 HKMA Sandbox / Sandbox++ 驗證流程。","ind.broker.t":"券商 / 資管","ind.broker.p":"研報與電話會摘要、組合歸因、客户報告自動化、銷售對話合規審查;與 SFC LC 責任人監督要求 (Core Principle 1) 內嵌對接。","ind.insurance.t":"保險 · Insurance","ind.insurance.p":"核保 Agent、理賠 Agent、保單解讀、代理人助理;面向 IA 即將出台的保險業 AI 框架與 MAS MindForge Phase 2 輸出。","ind.crypto.t":"虛擬資產 / Web3","ind.crypto.p":"面向 VATP、穩定幣發行人、ETF / RWA tokenization:鏈上情報、Travel Rule 監測、市場情報寫作、客户盡調;契合 SFC ASPIRe 路線圖。","ind.fo.t":"家族辦公室","ind.fo.p":"跨幣種、跨幣源、跨代際的資產記賬與税務規劃;next-gen 友好的中英雙語投資問答與 ESG / 數字資產分析。匹配 InvestHK 與 FSTB 政策紅利。","ind.fintech.t":"金融科技 / 數字銀行 IT","ind.fintech.p":"面向 Mox、ZA、WeLab、Trust Bank、Tonik 等數字銀行的科技中心:AIOps 運維數字員工、CX 自動化、風控規則演進、跨境合規與多語本地化。","arch.eyebrow":"Architecture · 技術架構","arch.title.pre":"以","arch.title.hi":"AI 中樞","arch.title.suf":"（Agentic OS）為底座的 Agent 平台","arch.sub":"多模型、多 Agent、多渠道、多數據源,通過統一 AI 中樞進行模型路由、Token 計費、PII 脱敏、Prompt Injection 防護與全鏈路追溯。AIOps、金融與通用 Agent 共用一套底座與一套合規視圖。","arch.l.channels.s":"觸達層","arch.l.agents.s":"多 Agent 協作","arch.l.tooling.s":"工具與 MCP","arch.l.gateway.s":"Di-Matrix 核心底座","arch.l.models.s":"多模型路由","arch.l.knowledge.s":"Agentic RAG","arch.l.systems.s":"業務與 IT 系統","arch.l.deploy.s":"部署與算力","compliance.eyebrow":"Compliance &amp; Governance · 合規與治理","compliance.title.pre":"把監管要求,","compliance.title.hi":"寫進每一次 Agent 調用","compliance.sub":"從 HKMA Sandbox++、SFC AI 通函,到 MAS FEAT / Veritas / MindForge,我們將合規檢查清單內嵌入 AI 中樞,使每一次推理、每一次工具調用、每一次人機交接都可追溯、可解釋、可監管複核。","comp.hkma.t":"GenAI 客户面向應用 + AI for ML/TF (2024)","comp.hkma.p":"對應 opt-out / 人工接管 / 持續輸出監測要求,內嵌人機交接與異常告警;支持參與 GenAI Sandbox 與 Sandbox++ 實驗。","comp.sfc.t":"LC 使用 GenAI 語言模型通函 (2024.11)","comp.sfc.p":"覆蓋 4 大原則:senior management 監督、模型風險管理、網絡安全、數據治理;高風險用例 (如投資建議) 自動歸入 Tier-1 嚴管模板。","comp.hkia.t":"保險業 AI 框架 (草擬中)","comp.hkia.p":"核保、理賠、銷售合規審查 Agent 預置可解釋字段、決策溯源與重審通道。","comp.pcpd.t":"GenAI 個人資料指引 + 員工使用清單 (2024–25)","comp.pcpd.p":"內置 PII 脱敏、內容標籤 / 水印、AI Incident Response Plan 模板。","comp.mas.t":"FEAT + Veritas + MindForge + AI Risk Mgmt 指引 (2025.11)","comp.mas.p":"開箱即用的 FEAT 評估報告、AI Inventory、Lifecycle Controls;支持 12 個月過渡期合規驗收。","comp.prc.t":"《生成式人工智能服務管理暫行辦法》","comp.prc.p":"跨境數據出境標準合同 / 安全評估流程,與 HK / ASEAN 合規掛鈎。","residency.title":"跨境數據駐留地圖","residency.sub":"三地三駐留 (PRC ⇄ HK ⇄ ASEAN),數據與模型可分別選擇駐留區域,滿足不同監管口徑。","residency.hk.n":"Hong Kong","residency.hk.s":"HKMA / SFC / IA / MPFA / PCPD","residency.sg.n":"Singapore","residency.sg.s":"MAS / IMDA / PDPC","residency.cn.n":"Mainland China","residency.cn.s":"CAC / 工信部 / 網信辦","residency.my.n":"Malaysia / Indonesia","residency.my.s":"BNM · OJK · BI","residency.th.n":"Thailand / Vietnam / PH","residency.th.s":"BoT · SBV · BSP","residency.status.resident":"Resident","residency.status.available":"Available","cases.eyebrow":"Use Cases · 應用場景","cases.title.pre":"已被驗證的","cases.title.hi":"數字員工實踐","cases.sub":"下列脱敏案例參考香港、新加坡及亞太市場的同業公開實踐與鼎茂客户落地經驗。","case.aiops.sector":"AIOps · Tier-1 Bank","case.aiops.region":"HK / SH","case.aiops.t":"金融核心系統的根因分析與告警治理 Agent","case.aiops.p":"接入交易、風控、清結算系統的指標 / 日誌 / Trace 與 CMDB,跨域聯合推理,在分鐘級內輸出涉及多個微服務的故障假設鏈與影響範圍,顯著縮短 SRE 響應時長。","case.aiops.m1l":"告警噪聲","case.aiops.m2l":"P99 RCA 時間","case.aiops.m3l":"數字值班","case.bank.sector":"Tier-1 Bank · 商業銀行","case.bank.region":"HK","case.bank.t":"面向商業銀行客户的 GenAI 網站對話 Agent","case.bank.p":"在 HKMA GenAI Sandbox 框架下完成 PoC,涵蓋賬務查詢、產品引導與服務請求生成,具備人機交接與持續輸出監測。","case.bank.m1l":"摘要 / 轉寫準確率","case.bank.m2l":"通話時長","case.bank.m3l":"CSAT","case.am.sector":"Asset Manager · 資管","case.am.region":"HK / SG","case.am.t":"投研助理 Agent + 合規審查","case.am.p":"基金經理日常研報生成、電話會議摘要、組合歸因報告;銷售互動話術內置 SFC / MAS 合規規則,自動出具可審計的合規結論。","case.am.m1l":"研報草稿耗時","case.am.m2l":"合規話術覆蓋","case.am.m3l":"客户報告輸出","case.ins.sector":"Insurer · 保險","case.ins.region":"SG","case.ins.t":"核保 + 理賠 Agent","case.ins.p":"多模態單據解讀 (PDF / 圖片 / 郵件),接入 FEAT / Veritas 公平性評估,關鍵決策仍由核保 / 理賠專員複核。","case.ins.m1l":"人工複核工時","case.ins.m2l":"首次結案率","case.ins.m3l":"合規報告自動出具","case.vatp.sector":"VATP · 虛擬資產","case.vatp.region":"HK","case.vatp.t":"鏈上情報 + Travel Rule Agent","case.vatp.p":"面向 SFC ASPIRe / VASP 牌照運營人:實時地址聚類、風險評分、Travel Rule 數據交換、可疑活動報送 (STR) 草稿。","case.vatp.m1l":"監測覆蓋","case.vatp.m2l":"人工篩查工作量","case.vatp.m3l":"SFC 報送可追溯","case.fo.sector":"Family Office · 家族辦公室","case.fo.region":"HK","case.fo.t":"下一代友好的財富 Agent","case.fo.p":"多幣種、多託管行、多代際報告自動化;接入數字資產、私募信貸、ESG 數據;符合 2026 香港 SFO 税務優惠擴大範圍。","case.fo.m1l":"月度報告生成","case.fo.m2l":"中 / 英 / 繁中","case.fo.m3l":"税務事務可溯源","about.eyebrow":"About · 關於鼎茂","about.title.l1":"香港,是我們走向","about.title.hi":"國際市場的橋頭堡","about.p1":"Di-Matrix Hong Kong 是鼎茂科技集團 (Di-Matrix Group) 的國際業務總部。集團母公司上海鼎茂深耕 AIOps、智能日誌審計、Di-Alert、Di-SOC 等能力,服務建設銀行、上銀基金、日月光半導體等大型客户;di-matrix.ai 則在 AI 中樞（Agentic OS）與 Agent 基礎設施側持續投入。","about.p2":"我們把工業級運維 + 金融級合規 + 國際化部署三種基因帶入香港,聚焦數字員工 Agents,服務香港、新加坡、馬來西亞、印尼、泰國、越南、菲律賓的金融機構與跨國總部 IT 中心。","about.cta":"聯繫業務團隊","syn.1.t":"上海鼎茂 · AIOps 基因","syn.1.p":"核心銀行 AIOps、日誌審計、告警治理 — 把工業級運維操作系統經驗注入 Agent 平台。","syn.2.t":"di-matrix.ai · AI 中樞","syn.2.p":"多模型路由、私有化模型服務、Token 計費與可觀測性,支撐 Agent 平台底座。","syn.3.t":"金融與企業 IT 實戰","syn.3.p":"沉澱自服務大型銀行、基金、半導體客户的合規、風控與運維實戰 know-how,直接轉化為 Agent 能力。","syn.4.t":"Hong Kong · 國際橋頭堡","syn.4.p":"香港作為 IFC + GBA 雙樞紐,鏈接中國大陸與東南亞 / 中東 / 歐美機構客户。","cta.eyebrow":"Get Started · 即刻開始","cta.title.l1":"為您的機構,","cta.title.l2":"構建第一支","cta.title.hi":"數字員工團隊","cta.p":"30 分鐘諮詢電話 + 2 周可行性評估 + 6 周 Pilot:我們與您共同定義首批 Agent (業務或 AIOps)、合規邊界與價值衡量指標。","cta.consult":"預約方案諮詢","cta.whitepaper":"下載 Agent 白皮書","cta.partner":"商務合作","footer.about.p":"為香港與東南亞金融機構與企業 IT 團隊打造的數字員工 Agents 平台。Aligned with HKMA, SFC, IA, MAS &amp; PCPD.","footer.h.platform":"Platform","footer.h.industries":"Industries","footer.h.company":"Company","footer.l.universal":"通用 Agents","footer.l.aiops":"IT AIOps Agents","footer.l.financial":"金融垂直 Agents","footer.l.gateway":"AI 中樞","footer.l.compliance":"合規與治理","footer.l.about":"關於我們","footer.l.shanghai":"Di-Matrix 上海","footer.l.contact":"聯繫","footer.l.careers":"招聘","footer.copyright":"© 2026 Di-Matrix Hong Kong Limited. All rights reserved.","footer.location":"Hong Kong · Singapore · Shanghai · Hangzhou"},"en":{"meta.title":"Di-Matrix Hong Kong · Digital Workforce Agents Platform","meta.description":"Di-Matrix HK — A Digital Workforce Agents platform for financial institutions and enterprise IT teams across Hong Kong and Southeast Asia. Built on the AI Hub (Agentic OS), unifying IT AIOps, financial vertical, and universal Agents in three tracks.","logo.subtitle":"Digital Workforce · AI Agents","nav.platform":"Platform","nav.capabilities":"Capabilities","nav.industries":"Industries","nav.architecture":"Architecture","nav.compliance":"Compliance","nav.cases":"Use Cases","nav.about":"About","nav.contact":"Contact","nav.demo":"Request Demo","hero.eyebrow":"Hong Kong · Powered by Di-Matrix Group","hero.title.l1":"From IT to business,","hero.title.hi":"one Digital Workforce","hero.title.l2":"team","hero.lead":"Built on the AI Hub (Agentic OS), unifying IT AIOps, financial vertical, and universal Agent capabilities into three tracks. We serve banks, brokers, asset managers, insurers, virtual asset platforms, family offices, and fintechs across Hong Kong and Southeast Asia — and the operations teams that safeguard their core systems 24/7 — with an observable, auditable, regulator-ready Digital Workforce platform.","hero.cta.consult":"Schedule Consultation","hero.cta.platform":"Explore Platform","hero.cta.whitepaper":"Download Whitepaper","hero.kpi1.label":"of HK financial institutions have deployed or piloted GenAI<br/>(HKIMR 2025)","hero.kpi2.label":"Alert noise reduction by AIOps Agents<br/>(industry benchmark)","hero.kpi3.label":"Single-bank AI value forecast at DBS (2025)<br/>HK & SG AI dividend emerging","hero.diag.channels":"Channels","hero.diag.orchestration":"Multi-Agent Orchestration","hero.diag.models":"Models &amp; Knowledge","hero.diag.systems":"Enterprise &amp; IT Systems","trust.label":"Aligned with Regulators","platform.eyebrow":"Platform · Three Tracks","platform.title.pre":"One Agent platform,","platform.title.hi":"three lines of business","platform.sub":"Universal Agents lift cross-departmental productivity. IT AIOps Agents transform Di-Matrix's operations know-how into 24/7 digital duty officers. Financial Vertical Agents inject compliance review, KYC, research, and claims expertise. All three share one AI Hub (Agentic OS) — unified governance, billing, and audit.","track.a.title":"Universal Digital Workforce","track.a.desc":"Out-of-the-box Agents for HR, IT, customer service, sales, and knowledge management. Native integration with Microsoft 365, Salesforce, ServiceNow, WeCom, Slack, and Lark.","track.a.i1.t":"Customer Service Agent","track.a.i1.p":"Multilingual (EN, ZH, TC, Cantonese, Malay, Indonesian, Thai, Vietnamese) live transcription, knowledge retrieval, and ticket creation.","track.a.i2.t":"HR / IT Helpdesk","track.a.i2.p":"Policy Q&A, onboarding, expenses, IT requests — with embedded approval flows and audit logging.","track.a.i3.t":"Knowledge Management Agent","track.a.i3.p":"Agentic RAG over product manuals, internal policies, and regulations. File-level permission inheritance.","track.a.i4.t":"Sales Lead Agent","track.a.i4.p":"Lead scoring, outbound scripts, personalized outreach — with bi-directional CRM sync.","track.a.i5.t":"Process Automation (Agentic RPA)","track.a.i5.p":"RPA + LLM: cross-system orchestration, invoice reconciliation, settlement, email triage.","track.b.title":"IT AIOps Digital Workforce","track.b.desc":"Transform Di-Matrix's deep AIOps, log audit, and alert governance experience into a 24/7 Agent team. From sense → diagnose → remediate → review, compress MTTR end-to-end.","track.b.i1.t":"Observability Agent","track.b.i1.p":"Unified ingestion of metrics, logs, traces, and events. Anomaly detection, metric clustering, capacity forecasting, daily health briefings.","track.b.i2.t":"Alert Triage Agent","track.b.i2.p":"Alert deduplication, correlation, dispatching with knowledge-base-backed remediation suggestions. Typically reduces alert volume by 80%+.","track.b.i3.t":"Root Cause Analysis (RCA)","track.b.i3.p":"Joint reasoning across metrics, logs, traces, and topology. Outputs fault hypothesis chains and blast radius in minutes — explainable and replayable.","track.b.i4.t":"Auto-Remediation Agent","track.b.i4.p":"Runbook execution + tool calls (restart, scale, traffic shift, rollback) with HITL approval and full audit trail.","track.b.i5.t":"Change Impact Agent","track.b.i5.p":"Pre-change blast-radius simulation, post-change regression comparison, risk scoring against CMDB and config baselines.","track.b.i6.t":"SRE / Ops Copilot","track.b.i6.p":"On-call assistant: natural-language queries to Grafana / ELK / SkyWalking, draft incident reports and postmortems.","track.c.title":"Financial Vertical Workforce","track.c.desc":"Digitize the standardizable parts of RM, KYC analyst, junior researcher, underwriter, compliance officer, and family-office assistant roles into observable, auditable, regulator-reviewable Agents.","track.c.i1.t":"RM / Relationship Manager Copilot","track.c.i1.p":"360° client view, KYC aggregation, suitability prompts, compliance scripting.","track.c.i2.t":"KYC / AML Agent","track.c.i2.p":"Aligned with HKMA Sept-2024 circular. Maps to suspicious activity indicators and produces explainable reports.","track.c.i3.t":"Research Copilot","track.c.i3.p":"Research notes, earnings call summaries, attribution reports — with SFC Nov-2024 compliance constraints built in.","track.c.i4.t":"Claims / Underwriting Agent","track.c.i4.p":"OCR + multimodal document parsing, risk scoring, automated decision recommendations with FEAT fairness evaluation.","track.c.i5.t":"On-chain Intelligence Agent","track.c.i5.p":"For VATP / stablecoins: Travel Rule, address clustering, market intel, regulatory reporting.","industries.eyebrow":"Industries","industries.title.pre":"For every financial scenario,","industries.title.hi":"a Digital Team","industries.sub":"Not just models — end-to-end solutions of Agent + Process + Regulatory view. Every industry deployment is paired with IT AIOps Agents to safeguard the underlying systems.","ind.banking.t":"Banking","ind.banking.p":"Retail RM copilot, corporate due diligence, credit memo drafting, customer service, AML monitoring. Supports HKMA Sandbox / Sandbox++ validation.","ind.broker.t":"Brokerage / Asset Mgmt","ind.broker.p":"Research notes, earnings call summaries, attribution, client report automation, sales-conversation compliance review. Embeds SFC LC senior-management oversight (Core Principle 1).","ind.insurance.t":"Insurance","ind.insurance.p":"Underwriting and claims Agents, policy interpretation, agent copilots — aligned with the upcoming HKIA AI framework and MAS MindForge Phase 2 outputs.","ind.crypto.t":"Virtual Assets / Web3","ind.crypto.p":"For VATPs, stablecoin issuers, ETF / RWA tokenization: on-chain intel, Travel Rule monitoring, market intelligence writing, due diligence — aligned with SFC's ASPIRe roadmap.","ind.fo.t":"Family Office","ind.fo.p":"Multi-currency, multi-source, multi-generation accounting and tax planning. Next-gen-friendly bilingual investment Q&A and ESG / digital-asset analytics. Matches InvestHK and FSTB policy benefits.","ind.fintech.t":"Fintech / Digital Bank IT","ind.fintech.p":"For tech centers at Mox, ZA, WeLab, Trust Bank, Tonik: AIOps digital workforce, CX automation, risk-rule evolution, cross-border compliance, multilingual localization.","arch.eyebrow":"Architecture","arch.title.pre":"An Agent platform built on","arch.title.hi":"AI Hub","arch.title.suf":" (Agentic OS)","arch.sub":"Multi-model, multi-Agent, multi-channel, multi-data-source — all routed through a unified AI Hub providing model routing, token billing, PII masking, prompt-injection defense, and end-to-end tracing. AIOps, Financial, and Universal Agents share one foundation and one compliance view.","arch.l.channels.s":"Touchpoints","arch.l.agents.s":"Multi-Agent Coordination","arch.l.tooling.s":"Tools & MCP","arch.l.gateway.s":"Di-Matrix Foundation","arch.l.models.s":"Multi-Model Routing","arch.l.knowledge.s":"Agentic RAG","arch.l.systems.s":"Business & IT Systems","arch.l.deploy.s":"Deployment & Compute","compliance.eyebrow":"Compliance &amp; Governance","compliance.title.pre":"Embed regulatory requirements into","compliance.title.hi":"every Agent call","compliance.sub":"From HKMA Sandbox++ and SFC AI circulars to MAS FEAT / Veritas / MindForge — we embed compliance checklists into the AI Hub so every inference, tool call, and human-handoff is traceable, explainable, and ready for regulatory review.","comp.hkma.t":"GenAI in Customer-Facing Apps + AI for ML/TF (2024)","comp.hkma.p":"Maps to opt-out, human takeover, and continuous output monitoring. Built-in human handoff and anomaly alerts; supports GenAI Sandbox & Sandbox++ participation.","comp.sfc.t":"LC Use of GenAI Language Models Circular (Nov 2024)","comp.sfc.p":"Covers four pillars: senior-management oversight, model risk management, cybersecurity, data governance. High-risk use cases (e.g. investment advice) auto-route to Tier-1 strict templates.","comp.hkia.t":"HKIA Insurance AI Framework (Drafting)","comp.hkia.p":"Underwriting, claims, and sales-compliance Agents come pre-equipped with explainability fields, decision provenance, and re-review channels.","comp.pcpd.t":"GenAI Personal Data Guidance + Staff-Use Checklist (2024–25)","comp.pcpd.p":"Built-in PII masking, content labeling/watermarking, AI Incident Response Plan templates.","comp.mas.t":"FEAT + Veritas + MindForge + AI Risk Mgmt Guidelines (Nov 2025)","comp.mas.p":"Out-of-the-box FEAT evaluation reports, AI Inventory, lifecycle controls. Supports the 12-month transition compliance acceptance.","comp.prc.t":"PRC Interim Measures for GenAI Services","comp.prc.p":"Cross-border data transfer SCC / security assessment workflows, linked to HK / ASEAN compliance.","residency.title":"Cross-Border Data Residency Map","residency.sub":"Three regions, three residencies (PRC ⇄ HK ⇄ ASEAN). Data and models can each pick a region to satisfy different regulatory regimes.","residency.hk.n":"Hong Kong","residency.hk.s":"HKMA / SFC / IA / MPFA / PCPD","residency.sg.n":"Singapore","residency.sg.s":"MAS / IMDA / PDPC","residency.cn.n":"Mainland China","residency.cn.s":"CAC / MIIT / CAC","residency.my.n":"Malaysia / Indonesia","residency.my.s":"BNM · OJK · BI","residency.th.n":"Thailand / Vietnam / PH","residency.th.s":"BoT · SBV · BSP","residency.status.resident":"Resident","residency.status.available":"Available","cases.eyebrow":"Use Cases","cases.title.pre":"Validated","cases.title.hi":"Digital Workforce in Action","cases.sub":"Anonymized cases drawn from public peer practices in Hong Kong, Singapore, and Asia-Pacific, plus Di-Matrix client deployments.","case.aiops.sector":"AIOps · Tier-1 Bank","case.aiops.region":"HK / SH","case.aiops.t":"RCA + Alert Triage Agent for a Banking Core System","case.aiops.p":"Connected to metrics / logs / traces and CMDB across trading, risk, and clearing systems. Joint cross-domain reasoning produces fault hypothesis chains and blast radius across multiple microservices in minutes — markedly shortening SRE response time.","case.aiops.m1l":"Alert noise","case.aiops.m2l":"P99 RCA time","case.aiops.m3l":"Digital duty","case.bank.sector":"Tier-1 Bank · Commercial Banking","case.bank.region":"HK","case.bank.t":"GenAI Chat Agent for Commercial Banking Customers","case.bank.p":"Completed PoC under the HKMA GenAI Sandbox. Covers account inquiries, product guidance, and service request generation, with human handoff and continuous output monitoring.","case.bank.m1l":"Summary / transcription accuracy","case.bank.m2l":"Call duration","case.bank.m3l":"CSAT","case.am.sector":"Asset Manager","case.am.region":"HK / SG","case.am.t":"Research Copilot + Compliance Review","case.am.p":"Daily research notes, call summaries, attribution reports for portfolio managers. Sales scripts embed SFC / MAS rules and produce auditable compliance conclusions.","case.am.m1l":"Research draft time","case.am.m2l":"Compliance script coverage","case.am.m3l":"Client report output","case.ins.sector":"Insurer","case.ins.region":"SG","case.ins.t":"Underwriting + Claims Agent","case.ins.p":"Multimodal document parsing (PDF / image / email), wired to FEAT / Veritas fairness evaluation. Critical decisions remain reviewed by underwriters and claims specialists.","case.ins.m1l":"Manual review hours","case.ins.m2l":"First-resolution rate","case.ins.m3l":"Auto compliance reports","case.vatp.sector":"VATP · Virtual Assets","case.vatp.region":"HK","case.vatp.t":"On-chain Intelligence + Travel Rule Agent","case.vatp.p":"For SFC ASPIRe / VASP-licensed operators: real-time address clustering, risk scoring, Travel Rule data exchange, Suspicious Transaction Report (STR) drafting.","case.vatp.m1l":"Monitoring coverage","case.vatp.m2l":"Manual screening load","case.vatp.m3l":"SFC reporting traceability","case.fo.sector":"Family Office","case.fo.region":"HK","case.fo.t":"Next-Gen-Friendly Wealth Agent","case.fo.p":"Multi-currency, multi-custodian, multi-generation report automation. Wired to digital assets, private credit, ESG data — aligned with the 2026 expansion of HK SFO tax incentives.","case.fo.m1l":"Monthly report speed","case.fo.m2l":"EN / ZH / TC","case.fo.m3l":"Tax matters traceable","about.eyebrow":"About Di-Matrix","about.title.l1":"Hong Kong, our gateway to","about.title.hi":"international markets","about.p1":"Di-Matrix Hong Kong is the international headquarters of Di-Matrix Group. Our parent in Shanghai has deep expertise in AIOps, intelligent log audit, Di-Alert, and Di-SOC — serving clients including China Construction Bank, Bank of Shanghai Fund Management, and ASE Semiconductor. di-matrix.ai continues to invest in the AI Hub (Agentic OS) and Agent infrastructure stack.","about.p2":"We bring three genes — industrial-grade operations, financial-grade compliance, and international deployment — to Hong Kong, focused on Digital Workforce Agents serving financial institutions and multinational HQ IT centers across Hong Kong, Singapore, Malaysia, Indonesia, Thailand, Vietnam, and the Philippines.","about.cta":"Contact our team","syn.1.t":"Shanghai HQ · AIOps DNA","syn.1.p":"Core-banking AIOps, log audit, alert governance — bringing industrial-grade operations OS into the Agent platform.","syn.2.t":"di-matrix.ai · AI Hub","syn.2.p":"Multi-model routing, private model serving, token billing, and observability — the foundation of the Agent platform.","syn.3.t":"Financial & Enterprise IT Practice","syn.3.p":"Compliance, risk, and operations know-how distilled from serving major banks, funds, and semiconductor clients — directly translated into Agent capabilities.","syn.4.t":"Hong Kong · International Gateway","syn.4.p":"As a dual hub of IFC + GBA, Hong Kong connects Mainland China with Southeast Asia, the Middle East, and Western institutional clients.","cta.eyebrow":"Get Started","cta.title.l1":"For your institution,","cta.title.l2":"build your first","cta.title.hi":"Digital Workforce team","cta.p":"30-min consultation + 2-week feasibility + 6-week pilot — together we define the first Agents (business or AIOps), compliance boundaries, and value metrics.","cta.consult":"Schedule Consultation","cta.whitepaper":"Download Whitepaper","cta.partner":"Partnership","footer.about.p":"A Digital Workforce Agents platform for financial institutions and enterprise IT teams across Hong Kong and Southeast Asia. Aligned with HKMA, SFC, IA, MAS &amp; PCPD.","footer.h.platform":"Platform","footer.h.industries":"Industries","footer.h.company":"Company","footer.l.universal":"Universal Agents","footer.l.aiops":"IT AIOps Agents","footer.l.financial":"Financial Vertical Agents","footer.l.gateway":"AI Hub","footer.l.compliance":"Compliance","footer.l.about":"About Us","footer.l.shanghai":"Di-Matrix Shanghai","footer.l.contact":"Contact","footer.l.careers":"Careers","footer.copyright":"© 2026 Di-Matrix Hong Kong Limited. All rights reserved.","footer.location":"Hong Kong · Singapore · Shanghai · Hangzhou"}};
+
+const LANG_MAP_HTML = { zh:'zh-CN', tc:'zh-HK', en:'en' };
+
+function setLang(lang){
+  if (!I18N[lang]) return;
+  const dict = I18N[lang];
+  document.documentElement.lang = LANG_MAP_HTML[lang] || 'zh-CN';
+  // Text/HTML content
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if (!(key in dict)) return;
+    const attr = el.getAttribute('data-i18n-attr');
+    if (attr) {
+      el.setAttribute(attr, dict[key]);
+    } else if (el.hasAttribute('data-i18n-html')) {
+      el.innerHTML = dict[key];
+    } else {
+      el.textContent = dict[key];
+    }
+  });
+  // Update active state
+  document.querySelectorAll('.lang-switcher button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  // Persist
+  try { localStorage.setItem('dimatrix_lang', lang); } catch(e) {}
+}
+window.setLang = setLang;
+
+// Init: read saved preference, fallback to browser lang, fallback to zh
+(function initLang(){
+  let saved = null;
+  try { saved = localStorage.getItem('dimatrix_lang'); } catch(e) {}
+  if (!saved) {
+    const nav = (navigator.language || 'zh').toLowerCase();
+    if (nav.startsWith('en')) saved = 'en';
+    else if (nav.includes('hk') || nav.includes('tw') || nav.includes('hant')) saved = 'tc';
+    else saved = 'zh';
+  }
+  setLang(saved);
+})();
+
+// Lucide icons & scroll reveal
+if (window.lucide) lucide.createIcons();
+const obs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Smooth nav scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id = a.getAttribute('href');
+    if(id.length>1 && document.querySelector(id)){
+      e.preventDefault();
+      document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>

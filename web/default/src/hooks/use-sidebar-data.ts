@@ -15,6 +15,7 @@ import {
   CreditCard,
   ListTodo,
   Settings,
+  LayoutGrid,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { WORKSPACE_IDS } from '@/components/layout/lib/workspace-registry'
@@ -67,6 +68,11 @@ export function useSidebarData(): SidebarData {
             title: t('API Keys'),
             url: '/keys',
             icon: Key,
+          },
+          {
+            title: t('Model Matrix'),
+            url: '/model-matrix',
+            icon: LayoutGrid,
           },
           {
             title: t('Usage Logs'),

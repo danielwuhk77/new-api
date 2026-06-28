@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Di-Matrix Gateway · 一个接口，调用全球顶级 AI 模型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --ink: #0F0F0E;
+  --soft: #3D3D3A;
+  --mute: #8A8A85;
+  --line: rgba(15,15,14,0.08);
+  --accent: #1A6B3C;
+  --accent-light: #E8F5EE;
+  --accent-2: #0066CC;
+  --code-bg: #0F0F0E;
+  --code-text: #E8E3D8;
+  --code-green: #6BCB8B;
+  --code-blue: #79B8FF;
+  --code-orange: #FFAB70;
+  --code-mute: #636D83;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Nav ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,250,248,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  height: 56px;
+  display: flex; align-items: center;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px,4vw,48px);
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500;
+  color: var(--ink); text-decoration: none;
+}
+.logo-mark {
+  width: 28px; height: 28px; background: var(--ink); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+  color: white; letter-spacing: -0.5px;
+}
+.nav-links {
+  display: flex; align-items: center; gap: clamp(20px,3vw,36px);
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px; color: var(--soft); text-decoration: none;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: white !important;
+  padding: 7px 16px; border-radius: 6px; font-weight: 500;
+  transition: opacity 0.15s !important;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* ── Hero ── */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(60px,8vw,100px) clamp(20px,4vw,48px) clamp(48px,6vw,72px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+@media(max-width:768px){ .hero { grid-template-columns: 1fr; } }
+
+.hero-left { animation: fadeUp 0.6s ease both; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-light); color: var(--accent);
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px; margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+.hero-tag::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+}
+h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(32px,4.5vw,52px);
+  font-weight: 500; line-height: 1.2; letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 20px;
+}
+h1 .en { font-family: 'Geist', sans-serif; font-weight: 700; font-style: italic; }
+.hero-sub {
+  font-size: clamp(15px,1.6vw,17px); color: var(--soft);
+  line-height: 1.7; margin-bottom: 32px; max-width: 440px;
+}
+.hero-sub strong { color: var(--ink); font-weight: 600; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--ink); color: white;
+  padding: 11px 24px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.btn-secondary {
+  background: white; color: var(--ink);
+  border: 1.5px solid var(--line); padding: 11px 24px;
+  border-radius: 8px; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color 0.15s;
+}
+.btn-secondary:hover { border-color: rgba(0,0,0,0.25); }
+
+/* Code block */
+.hero-right { animation: fadeUp 0.6s 0.1s ease both; }
+.code-window {
+  background: var(--code-bg); border-radius: 12px;
+  overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+}
+.code-bar {
+  background: #1A1A18; padding: 12px 16px;
+  display: flex; align-items: center; gap: 6px;
+}
+.code-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.dot-red { background: #FF5F57; }
+.dot-yellow { background: #FFBD2E; }
+.dot-green { background: #28C840; }
+.code-title {
+  margin-left: 8px; font-family: 'DM Mono', monospace;
+  font-size: 11px; color: #636D83;
+}
+.code-body { padding: 20px 22px; overflow-x: auto; }
+pre { font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.8; }
+.c-mute { color: var(--code-mute); }
+.c-blue { color: var(--code-blue); }
+.c-green { color: var(--code-green); }
+.c-orange { color: var(--code-orange); }
+.c-white { color: #E8E3D8; }
+.c-str { color: #9ECBFF; }
+
+.code-tabs {
+  display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0 22px; margin-bottom: 0;
+}
+.code-tab {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: #636D83;
+  padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: color 0.15s;
+}
+.code-tab.active { color: #E8E3D8; border-bottom-color: var(--code-green); }
+
+/* ── Stats strip ── */
+.stats-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.stats-inner {
+  max-width: 1100px; margin: 0 auto; padding: 24px clamp(20px,4vw,48px);
+  display: flex; gap: 0; justify-content: space-around; flex-wrap: wrap;
+}
+.stat { text-align: center; padding: 8px 24px; }
+.stat-num {
+  font-family: 'DM Mono', monospace; font-size: clamp(22px,3vw,32px);
+  font-weight: 500; color: var(--ink); display: block; margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: var(--mute); }
+
+/* ── Features ── */
+.features {
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(60px,7vw,96px) clamp(20px,4vw,48px);
+}
+.section-tag {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--mute);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Noto Serif SC', serif; font-size: clamp(24px,3.5vw,36px);
+  font-weight: 500; line-height: 1.25; margin-bottom: 48px; color: var(--ink);
+}
+.feat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: var(--line); border-radius: 12px; overflow: hidden;
+}
+@media(max-width:680px){ .feat-grid { grid-template-columns: 1fr; } }
+.feat-card {
+  background: white; padding: 28px 28px 32px;
+  transition: background 0.2s;
+}
+.feat-card:hover { background: #FAFAF8; }
+.feat-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--accent-light); display: flex; align-items: center;
+  justify-content: center; font-size: 18px; margin-bottom: 16px;
+}
+.feat-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.feat-title small { display: block; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--mute); font-weight: 400; margin-top: 2px; }
+.feat-desc { font-size: 13.5px; color: var(--soft); line-height: 1.6; }
+
+/* ── Models ── */
+.models-section {
+  background: white; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(48px,6vw,80px) clamp(20px,4vw,48px);
+}
+.models-inner { max-width: 1100px; margin: 0 auto; }
+.models-label {
+  text-align: center; font-size: 13px; color: var(--mute);
+  margin-bottom: 32px; font-family: 'DM Mono', monospace; letter-spacing: 1px;
+}
+.models-logos {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(20px,4vw,48px); flex-wrap: wrap;
+}
+.model-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--line);
+  padding: 8px 16px; border-radius: 24px;
+  font-family: 'DM Mono', monospace; font-size: 12px; color: var(--soft);
+  font-weight: 500;
+}
+.model-chip .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+
+/* ── Trust ── */
+.trust-section {
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(60px,7vw,96px) clamp(20px,4vw,48px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+@media(max-width:700px){ .trust-section { grid-template-columns: 1fr; } }
+.trust-text h2 {
+  font-family: 'Noto Serif SC', serif; font-size: clamp(22px,3vw,32px);
+  font-weight: 500; line-height: 1.3; margin-bottom: 20px;
+}
+.trust-text p { font-size: 14.5px; color: var(--soft); line-height: 1.7; margin-bottom: 14px; }
+.trust-text strong { color: var(--ink); }
+.trust-cards { display: flex; flex-direction: column; gap: 12px; }
+.trust-card {
+  background: white; border: 1px solid var(--line);
+  border-radius: 10px; padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.trust-card-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.trust-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.trust-card-desc { font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+
+/* ── CTA / Contact ── */
+.contact-section {
+  background: var(--ink); color: white;
+  padding: clamp(60px,7vw,96px) clamp(20px,4vw,48px);
+}
+.contact-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+@media(max-width:700px){ .contact-inner { grid-template-columns: 1fr; } }
+.contact-text h2 {
+  font-family: 'Noto Serif SC', serif; font-size: clamp(24px,3.5vw,40px);
+  font-weight: 500; line-height: 1.2; margin-bottom: 16px;
+}
+.contact-text p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 28px; }
+.contact-code {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 14px 18px; margin-bottom: 24px;
+  font-family: 'DM Mono', monospace; font-size: 13px; color: rgba(255,255,255,0.85);
+}
+.contact-code .highlight { color: #6BCB8B; }
+.btn-white {
+  background: white; color: var(--ink);
+  padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  text-decoration: none; display: inline-block;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-white:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(255,255,255,0.15); }
+.contact-channels { display: flex; flex-direction: column; gap: 16px; }
+.contact-channel {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 20px 22px;
+  display: flex; align-items: center; gap: 16px;
+}
+.channel-icon { font-size: 28px; flex-shrink: 0; }
+.channel-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.channel-detail {
+  font-family: 'DM Mono', monospace; font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+/* Feishu QR placeholder */
+
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px clamp(20px,4vw,48px);
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); font-family: 'DM Mono', monospace; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.35); text-decoration: none; }
+.footer-links a:hover { color: rgba(255,255,255,0.65); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab switching */
+.code-panel { display: none; }
+.code-panel.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">DM</div>
+      Di-Matrix Gateway
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">功能</a></li>
+      <li><a href="#models">模型</a></li>
+      <li><a href="https://gateway.di-matrix.ai/console" target="_blank">控制台</a></li>
+      <li><a href="#contact">文档</a></li>
+      <li><a href="https://gateway.di-matrix.ai/console" target="_blank" class="nav-cta">开始使用</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Hong Kong · 正式运营</div>
+      <h1>一个接口<br>调用全球顶级<br><span class="en">AI</span> 模型</h1>
+      <p class="hero-sub">
+        <strong>Gemini · Claude · GPT · DeepSeek</strong>，替换一行 base_url 即可接入。<br>
+        香港主体，支持对公发票，稳定可靠。
+      </p>
+      <div class="hero-actions">
+        <a href="https://gateway.di-matrix.ai/console" class="btn-primary">免费获取 API Key →</a>
+        <a href="#contact" class="btn-secondary">联系我们</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="code-window">
+        <div class="code-bar">
+          <div class="code-dot dot-red"></div>
+          <div class="code-dot dot-yellow"></div>
+          <div class="code-dot dot-green"></div>
+          <span class="code-title">quick_start.py</span>
+        </div>
+        <div class="code-tabs">
+          <div class="code-tab active" onclick="switchTab('python')">Python</div>
+          <div class="code-tab" onclick="switchTab('node')">Node.js</div>
+          <div class="code-tab" onclick="switchTab('curl')">cURL</div>
+        </div>
+        <div class="code-body">
+          <div class="code-panel active" id="tab-python">
+<pre><span class="c-mute"># 只需替换 base_url，其余代码不变</span>
+<span class="c-blue">from</span> <span class="c-white">openai</span> <span class="c-blue">import</span> <span class="c-white">OpenAI</span>
+
+<span class="c-white">client</span> <span class="c-white">=</span> <span class="c-white">OpenAI(</span>
+    <span class="c-green">api_key</span><span class="c-white">=</span><span class="c-str">"dm-your-key-here"</span><span class="c-white">,</span>
+    <span class="c-green">base_url</span><span class="c-white">=</span><span class="c-str">"https://gateway.di-matrix.ai/v1"</span>
+<span class="c-white">)</span>
+
+<span class="c-white">response</span> <span class="c-white">=</span> <span class="c-white">client.chat.completions.create(</span>
+    <span class="c-green">model</span><span class="c-white">=</span><span class="c-str">"gemini-2.5-pro"</span><span class="c-white">,</span>  <span class="c-mute"># 或 claude-4.6-sonnet</span>
+    <span class="c-green">messages</span><span class="c-white">=[{</span>
+        <span class="c-str">"role"</span><span class="c-white">:</span> <span class="c-str">"user"</span><span class="c-white">,</span>
+        <span class="c-str">"content"</span><span class="c-white">:</span> <span class="c-str">"你好，鼎茂"</span>
+    <span class="c-white">}]</span>
+<span class="c-white">)</span>
+<span class="c-blue">print</span><span class="c-white">(response.choices[</span><span class="c-orange">0</span><span class="c-white">].message.content)</span></pre>
+          </div>
+          <div class="code-panel" id="tab-node">
+<pre><span class="c-mute">// 与 OpenAI SDK 完全兼容</span>
+<span class="c-blue">import</span> <span class="c-white">OpenAI</span> <span class="c-blue">from</span> <span class="c-str">'openai'</span><span class="c-white">;</span>
+
+<span class="c-blue">const</span> <span class="c-white">client</span> <span class="c-white">=</span> <span class="c-blue">new</span> <span class="c-white">OpenAI({</span>
+  <span class="c-green">apiKey</span><span class="c-white">:</span> <span class="c-str">'dm-your-key-here'</span><span class="c-white">,</span>
+  <span class="c-green">baseURL</span><span class="c-white">:</span> <span class="c-str">'https://gateway.di-matrix.ai/v1'</span>
+<span class="c-white">});</span>
+
+<span class="c-blue">const</span> <span class="c-white">response</span> <span class="c-white">=</span> <span class="c-blue">await</span> <span class="c-white">client.chat.completions.create({</span>
+  <span class="c-green">model</span><span class="c-white">:</span> <span class="c-str">'gemini-2.5-flash'</span><span class="c-white">,</span>
+  <span class="c-green">messages</span><span class="c-white">: [{ </span><span class="c-green">role</span><span class="c-white">:</span> <span class="c-str">'user'</span><span class="c-white">,</span>
+              <span class="c-green">content</span><span class="c-white">:</span> <span class="c-str">'Hello'</span> <span class="c-white">}]</span>
+<span class="c-white">});</span>
+<span class="c-white">console.log(response.choices[</span><span class="c-orange">0</span><span class="c-white">].message.content);</span></pre>
+          </div>
+          <div class="code-panel" id="tab-curl">
+<pre><span class="c-mute"># 标准 OpenAI 格式，任意语言可调</span>
+<span class="c-blue">curl</span> https://gateway.di-matrix.ai/v1/chat/completions \
+  <span class="c-green">-H</span> <span class="c-str">"Authorization: Bearer dm-your-key"</span> \
+  <span class="c-green">-H</span> <span class="c-str">"Content-Type: application/json"</span> \
+  <span class="c-green">-d</span> <span class="c-str">'{
+    "model": "gemini-2.5-pro",
+    "messages": [{
+      "role": "user",
+      "content": "你好"
+    }]
+  }'</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">支持模型</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">99.9%</span>
+      <span class="stat-label">服务可用率</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">HK</span>
+      <span class="stat-label">香港主体 · 正规发票</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">&lt; 2s</span>
+      <span class="stat-label">平均响应延迟</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features">
+    <div class="section-tag">WHY DI-MATRIX</div>
+    <h2 class="section-title">为什么选择我们</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">一行代码接入<small>One-line integration</small></div>
+        <div class="feat-desc">完全兼容 OpenAI SDK，替换 base_url 即可。无需重写任何业务代码，5 分钟接入完成。</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔄</div>
+        <div class="feat-title">自动故障切换<small>Auto failover</small></div>
+        <div class="feat-desc">多个上游通道并行备份，某一家宕机自动切换，服务不中断。你的客户感知不到任何异常。</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🧾</div>
+        <div class="feat-title">对公发票<small>Official invoice</small></div>
+        <div class="feat-desc">香港主体，支持 6% 增值税专票。财务报销不再是问题，企业采购有据可查。</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💬</div>
+        <div class="feat-title">中文技术支持<small>Chinese support</small></div>
+        <div class="feat-desc">飞书群专属技术支持，工作日 30 分钟首响。不再面对英文工单系统，遇到问题找人解决。</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">按需充值<small>Pay as you go</small></div>
+        <div class="feat-desc">预付额度模式，充值即用，余额实时可查。也支持月度订阅套餐，满足企业预算管理需求。</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔑</div>
+        <div class="feat-title">团队 API Key 管理<small>Team key management</small></div>
+        <div class="feat-desc">每个项目 / 部门单独 Key，用量分别统计，一目了然。告别"一个 Key 全公司用"的混乱局面。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models">
+  <div class="models-section">
+    <div class="models-inner">
+      <div class="models-label">SUPPORTED MODELS · 支持模型</div>
+      <div class="models-logos">
+        <div class="model-chip">
+          <div class="dot" style="background:#4285F4"></div>
+          Gemini 2.5 Pro
+        </div>
+        <div class="model-chip">
+          <div class="dot" style="background:#4285F4"></div>
+          Gemini 2.5 Flash
+        </div>
+        <div class="model-chip">
+          <div class="dot" style="background:#D97706"></div>
+          Claude 4.6 Sonnet
+        </div>
+        <div class="model-chip">
+          <div class="dot" style="background:#10A37F"></div>
+          GPT-5
+        </div>
+        <div class="model-chip">
+          <div class="dot" style="background:#1C1C1C"></div>
+          DeepSeek V4
+        </div>
+        <div class="model-chip">
+          <div class="dot" style="background:#6366F1"></div>
+          + 30 款模型
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section>
+  <div class="trust-section">
+    <div class="trust-text">
+      <div class="section-tag">FOR ENTERPRISE · 企业场景</div>
+      <h2>企业采购需要的，<br>我们都有</h2>
+      <p>很多企业团队不愿意自己开 GCP / OpenAI 账号——财务流程复杂、缺少对公发票、没有中文支持、账号被风控时没有备用方案。</p>
+      <p><strong>Di-Matrix 解决的正是这些问题。</strong>我们是香港注册主体，能开正规发票，有专属客服，有多渠道备份确保服务稳定。</p>
+    </div>
+    <div class="trust-cards">
+      <div class="trust-card">
+        <div class="trust-card-icon">🏢</div>
+        <div>
+          <div class="trust-card-title">香港注册主体</div>
+          <div class="trust-card-desc">Di-Matrix Technology (HK) Ltd，合规经营，可签正式服务合同</div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">🔒</div>
+        <div>
+          <div class="trust-card-title">数据安全</div>
+          <div class="trust-card-desc">默认不存储 prompt 内容，请求日志按需 opt-in，敏感数据不出境</div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-card-icon">⚙️</div>
+        <div>
+          <div class="trust-card-title">多渠道冗余</div>
+          <div class="trust-card-desc">GCP 官方 + 多家备用通道，自动切换，任一上游故障不影响你的服务</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-text">
+        <h2>现在开始，<br>5 分钟接入</h2>
+        <p>注册账号，充值额度，替换一行代码——你的 AI 应用就能调用全球顶级模型。</p>
+        <div class="contact-code">
+          base_url = <span class="highlight">"https://gateway.di-matrix.ai/v1"</span>
+        </div>
+        <a href="https://gateway.di-matrix.ai/console" class="btn-white">免费获取 API Key →</a>
+      </div>
+      <div class="contact-channels">
+        <div class="contact-channel">
+          <div class="channel-icon">✉️</div>
+          <div>
+            <div class="channel-title">邮件联系</div>
+            <div class="channel-detail">hello@di-matrix.com<br>企业合作 · 技术支持 · 定制服务</div>
+          </div>
+        </div>
+        <div class="contact-channel">
+          <div class="channel-icon">💬</div>
+          <div>
+            <div class="channel-title">微信 / 飞书支持群</div>
+            <div class="channel-detail">即将开放，请先发邮件联系</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-copy">© 2026 Di-Matrix Technology (HK) Ltd · gateway.di-matrix.ai</div>
+      <div class="footer-links">
+        <a href="#">服务条款</a>
+        <a href="#">隐私政策</a>
+        <a href="#">API 文档</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script>
+function switchTab(lang) {
+  document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + lang).classList.add('active');
+}
+</script>
+</body>
+</html>

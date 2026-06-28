@@ -52,6 +52,31 @@ func GetEnabledModels() []string {
 	return models
 }
 
+// GetModelChannelTypes returns map[modelName][]tag for all enabled abilities in the given groups.
+// Only non-empty tags are included (tag values: "direct", "pool").
+func GetModelChannelTypes(groups []string) map[string][]string {
+	if len(groups) == 0 {
+		return map[string][]string{}
+	}
+	type row struct {
+		Model string
+		Tag   string
+	}
+	var rows []row
+	DB.Table("abilities").
+		Select("model, tag").
+		Where(commonGroupCol+" IN ? AND enabled = ? AND tag IS NOT NULL AND tag != ''", groups, commonTrueVal).
+		Distinct("model", "tag").
+		Find(&rows)
+	result := make(map[string][]string)
+	for _, r := range rows {
+		if !common.StringsContains(result[r.Model], r.Tag) {
+			result[r.Model] = append(result[r.Model], r.Tag)
+		}
+	}
+	return result
+}
+
 func GetAllEnableAbilities() []Ability {
 	var abilities []Ability
 	DB.Find(&abilities, "enabled = ?", true)

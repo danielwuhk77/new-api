@@ -79,8 +79,14 @@ export function SignUpForm({
     },
   })
 
+  const [inviteCode, setInviteCode] = useState(() => getAffiliateCode() ?? '')
+  const [companyName, setCompanyName] = useState('')
+  const [industry, setIndustry] = useState('')
+  const [phone, setPhone] = useState('')
   const emailValue = form.watch('email')
   const emailVerificationRequired = !!status?.email_verification
+  const inviteOnlyEnabled = !!status?.register_by_invite_only
+  const enterpriseRegistrationEnabled = !!(status as Record<string, unknown>)?.enterprise_registration_enabled
   const hasUserAgreement = Boolean(status?.user_agreement_enabled)
   const hasPrivacyPolicy = Boolean(status?.privacy_policy_enabled)
   const requiresLegalConsent = hasUserAgreement || hasPrivacyPolicy
@@ -132,18 +138,33 @@ export function SignUpForm({
 
     setIsLoading(true)
     try {
+      if (inviteOnlyEnabled && !inviteCode) {
+        toast.error(t('Registration is invite-only. Please enter a valid invite code to register.'))
+        return
+      }
+
       const res = await register({
         username: data.username,
         password: data.password,
         email: data.email || undefined,
         verification_code: verificationCode || undefined,
-        aff: getAffiliateCode(),
+        aff: inviteCode || getAffiliateCode(),
         turnstile: turnstileToken,
+        ...(enterpriseRegistrationEnabled && {
+          company_name: companyName || undefined,
+          industry: industry || undefined,
+          phone: phone || undefined,
+        }),
       })
 
       if (res?.success) {
-        toast.success(t('Account created! Please sign in'))
-        redirectToLogin()
+        const isPending = enterpriseRegistrationEnabled
+        if (isPending) {
+          toast.success(t('Registration submitted, pending admin approval'))
+        } else {
+          toast.success(t('Account created! Please sign in'))
+          redirectToLogin()
+        }
       }
     } catch (_error) {
       // Errors are handled by global interceptor
@@ -203,6 +224,59 @@ export function SignUpForm({
         className={cn('grid gap-4', className)}
         {...props}
       >
+        {/* Invite Code Field */}
+        {inviteOnlyEnabled && (
+          <div className='grid gap-2'>
+            <Label htmlFor='invite-code'>
+              {t('Invite code (required)')}
+            </Label>
+            <Input
+              id='invite-code'
+              placeholder={t('Enter your invite code')}
+              value={inviteCode}
+              onChange={(e) => setInviteCode(e.target.value)}
+              autoComplete='off'
+            />
+          </div>
+        )}
+
+        {/* Enterprise Registration Fields */}
+        {enterpriseRegistrationEnabled && (
+          <>
+            <div className='grid gap-2'>
+              <Label htmlFor='company-name'>{t('Company name')}</Label>
+              <Input
+                id='company-name'
+                placeholder={t('Enter your company name')}
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                autoComplete='organization'
+              />
+            </div>
+            <div className='grid gap-2'>
+              <Label htmlFor='industry'>{t('Industry')}</Label>
+              <Input
+                id='industry'
+                placeholder={t('e.g. Finance, Technology, Healthcare')}
+                value={industry}
+                onChange={(e) => setIndustry(e.target.value)}
+                autoComplete='off'
+              />
+            </div>
+            <div className='grid gap-2'>
+              <Label htmlFor='phone'>{t('Contact phone')}</Label>
+              <Input
+                id='phone'
+                placeholder={t('Enter your phone number')}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete='tel'
+                type='tel'
+              />
+            </div>
+          </>
+        )}
+
         {/* Username Field */}
         <FormField
           control={form.control}

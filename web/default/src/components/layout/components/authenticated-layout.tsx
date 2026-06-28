@@ -5,6 +5,8 @@ import { SearchProvider } from '@/context/search-provider'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { AnimatedOutlet } from '@/components/page-transition'
 import { SkipToMain } from '@/components/skip-to-main'
+import { OnboardingWizard } from '@/features/onboarding/OnboardingWizard'
+import { useOnboarding } from '@/features/onboarding/use-onboarding'
 import { WorkspaceProvider } from '../context/workspace-context'
 import { AppSidebar } from './app-sidebar'
 
@@ -14,6 +16,7 @@ type AuthenticatedLayoutProps = {
 
 export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
   const defaultOpen = getCookie('sidebar_state') !== 'false'
+  const { showWizard, dismiss } = useOnboarding()
 
   return (
     <LayoutProvider>
@@ -31,6 +34,7 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
             >
               {props.children ?? <AnimatedOutlet />}
             </SidebarInset>
+            {showWizard && <OnboardingWizard onDismiss={dismiss} />}
           </SidebarProvider>
         </WorkspaceProvider>
       </SearchProvider>

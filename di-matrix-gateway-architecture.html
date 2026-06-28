@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>di-matrix.ai · AI Gateway 业务与产品架构</title>
+<style>
+:root {
+  --navy: #1C1C50;
+  --indigo: #3C426D;
+  --violet: #54618B;
+  --electric: #612FE3;
+  --royal: #5730E7;
+  --bright: #6528FD;
+  --lavender: #967AFF;
+  --lilac: #D8D1FF;
+  --bg-light: #F2F5F9;
+  --bg-warm: #FAF9FC;
+  --ink: #1A1A2E;
+  --ink-soft: #4A4A6A;
+  --ink-mute: #8A8AA0;
+  --line: #E4E2F0;
+  --line-soft: #EDECF5;
+  --green: #1D9E75;
+  --amber: #BA7517;
+  --red: #A32D2D;
+  --teal: #0F6E56;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg-warm);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 56px 48px 96px;
+}
+
+/* ============ COVER ============ */
+.cover {
+  background: linear-gradient(135deg, #1C1C50 0%, #3C2E8B 50%, #612FE3 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 64px 56px;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(150,122,255,0.35) 0%, rgba(150,122,255,0) 70%);
+  top: -120px;
+  right: -80px;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(101,40,253,0.4) 0%, rgba(101,40,253,0) 70%);
+  bottom: -80px;
+  left: 30%;
+}
+.cover .meta {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lilac);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+.cover h1 {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.cover h1 .accent { color: var(--lavender); }
+.cover .lede {
+  font-size: 17px;
+  color: rgba(255,255,255,0.85);
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 28px;
+}
+.cover .footer {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: var(--lilac);
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 20px;
+}
+.cover .footer span strong {
+  color: #fff;
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+/* ============ SECTIONS ============ */
+section {
+  margin-bottom: 72px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--electric);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.section-label .num {
+  display: inline-block;
+  background: var(--electric);
+  color: #fff;
+  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--indigo);
+  margin: 28px 0 14px;
+}
+h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 18px 0 8px;
+}
+.section-intro {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 880px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+p { color: var(--ink-soft); margin-bottom: 12px; }
+p strong { color: var(--ink); font-weight: 500; }
+.callout-text {
+  background: var(--bg-light);
+  border-left: 3px solid var(--electric);
+  padding: 14px 20px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-radius: 0 6px 6px 0;
+}
+.callout-text strong { color: var(--electric); font-weight: 500; }
+
+ul, ol { padding-left: 22px; margin-bottom: 14px; color: var(--ink-soft); }
+li { margin-bottom: 6px; }
+li strong { color: var(--ink); font-weight: 500; }
+
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--bg-light);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--electric);
+}
+
+/* ============ TL;DR ============ */
+.tldr {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+}
+.tldr-label {
+  display: inline-block;
+  background: var(--electric);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+.tldr h3 {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--navy);
+  margin: 14px 0 4px;
+}
+.tldr p { font-size: 14px; }
+
+/* ============ KEY METRICS ============ */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+.metric-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.metric-card .label {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+.metric-card .value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.metric-card .value .unit {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: 400;
+  margin-left: 4px;
+}
+.metric-card .sub {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 4px;
+}
+.metric-card.accent {
+  background: linear-gradient(135deg, #5730E7, #6528FD);
+  border: none;
+  color: #fff;
+}
+.metric-card.accent .label,
+.metric-card.accent .sub { color: var(--lilac); }
+.metric-card.accent .value { color: #fff; }
+.metric-card.accent .value .unit { color: rgba(255,255,255,0.85); }
+
+/* ============ DIAGRAM CONTAINER ============ */
+.diagram {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+  margin: 24px 0 28px;
+}
+.diagram-caption {
+  font-size: 12px;
+  color: var(--ink-mute);
+  text-align: center;
+  margin-top: 12px;
+  letter-spacing: 0.04em;
+}
+
+svg { display: block; max-width: 100%; height: auto; }
+svg text { font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif; }
+
+/* ============ TABLE ============ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 18px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th {
+  background: var(--bg-light);
+  color: var(--navy);
+  font-weight: 500;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+td strong { color: var(--ink); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-warm); }
+.table-wrap { overflow-x: auto; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.tag-must { background: #FCE7E7; color: var(--red); }
+.tag-should { background: #FFF5E1; color: var(--amber); }
+.tag-could { background: #E1F5EE; color: var(--teal); }
+.tag-now { background: #EEEDFE; color: var(--electric); }
+.tag-later { background: var(--bg-light); color: var(--ink-mute); }
+
+/* ============ TIMELINE ============ */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+.phase {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  position: relative;
+}
+.phase .num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--electric);
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+.phase h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+.phase .when {
+  font-size: 11px;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+}
+.phase ul {
+  font-size: 12.5px;
+  padding-left: 16px;
+  margin: 0;
+}
+.phase ul li {
+  margin-bottom: 4px;
+  color: var(--ink-soft);
+}
+.phase.featured {
+  background: linear-gradient(180deg, #F4F1FF 0%, #ffffff 100%);
+  border: 1.5px solid var(--electric);
+}
+
+/* ============ TWO-COL ============ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 18px 0;
+}
+.col-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.col-card h4 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.col-card h4::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--electric);
+}
+.col-card p { font-size: 13px; line-height: 1.6; }
+
+/* ============ HIGHLIGHT BOX ============ */
+.highlight {
+  background: linear-gradient(135deg, #1C1C50 0%, #3C2E8B 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 22px 0;
+}
+.highlight h4 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.highlight h4::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  background: var(--lavender);
+  border-radius: 2px;
+}
+.highlight p {
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.highlight strong { color: var(--lilac); }
+
+/* ============ BACK TO TOP ============ */
+nav.toc {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 28px;
+  margin-bottom: 48px;
+}
+nav.toc h4 {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+nav.toc ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+}
+nav.toc li { margin: 0; }
+nav.toc a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  display: flex;
+  padding: 6px 0;
+  transition: color 0.15s;
+}
+nav.toc a:hover { color: var(--electric); }
+nav.toc a .n {
+  color: var(--electric);
+  font-weight: 500;
+  margin-right: 12px;
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-mute);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .page { padding: 32px 20px; }
+  .cover { padding: 40px 28px; }
+  .cover h1 { font-size: 32px; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  nav.toc ol { grid-template-columns: 1fr; }
+}
+
+.buyer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin: 22px 0 0;
+}
+.buyer-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.buyer-card .head {
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 22px;
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+.buyer-card .phase-tag {
+  background: var(--electric);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  padding: 6px 0;
+  border-radius: 6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.buyer-card .phase-tag.p2 { background: #54618B; }
+.buyer-card .phase-tag.p3 { background: linear-gradient(135deg, #5730E7 0%, #6528FD 100%); }
+.buyer-card .phase-tag.p4 { background: #1C1C50; }
+.buyer-card .head-meta h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+.buyer-card .head-meta .when {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+.buyer-card .head-acv {
+  font-size: 12px;
+  color: var(--ink-mute);
+  text-align: right;
+}
+.buyer-card .head-acv strong {
+  font-size: 17px;
+  color: var(--electric);
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+.buyer-card .body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.buyer-card .body > div {
+  padding: 18px 22px;
+}
+.buyer-card .body .left {
+  border-right: 1px solid var(--line-soft);
+}
+.buyer-card .label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--electric);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.buyer-card .label.gray {
+  color: var(--ink-mute);
+}
+.buyer-card .body h4 {
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.buyer-card .body p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.buyer-card .body p:last-child { margin-bottom: 0; }
+.buyer-card .driver-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.buyer-card .driver-list li {
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 5px 0 5px 18px;
+  position: relative;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+.buyer-card .driver-list li::before {
+  content: "→";
+  color: var(--electric);
+  position: absolute;
+  left: 0;
+  font-weight: 500;
+}
+.buyer-card .footer-row {
+  background: var(--bg-warm);
+  padding: 14px 22px;
+  border-top: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  font-size: 12px;
+}
+.buyer-card .footer-row .item .k {
+  color: var(--ink-mute);
+  margin-bottom: 3px;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+.buyer-card .footer-row .item .v {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.persona-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.persona-row:last-child { border-bottom: none; }
+.persona-row .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #EEEDFE;
+  color: var(--electric);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border: 1px solid #CECBF6;
+}
+.persona-row .meta-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+.persona-row .meta-title {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin: 0 0 6px;
+}
+.persona-row .meta-line {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.persona-row .meta-line strong { color: var(--ink); font-weight: 500; }
+
+.funnel-stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+.funnel-stages .stage {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.funnel-stages .stage .step {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--electric);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.funnel-stages .stage h4 {
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+.funnel-stages .stage p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .buyer-card .body { grid-template-columns: 1fr; }
+  .buyer-card .body .left { border-right: none; border-bottom: 1px solid var(--line-soft); }
+  .buyer-card .footer-row { grid-template-columns: 1fr; gap: 8px; }
+  .buyer-card .head { grid-template-columns: 1fr; gap: 8px; }
+  .buyer-card .head-acv { text-align: left; }
+  .funnel-stages { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<div class="cover">
+  <div class="meta">di-matrix.ai · 业务与产品架构 v1.1</div>
+  <h1>从 token 转发器<br>到 <span class="accent">AI 算力市场</span> 的跨代设计</h1>
+  <p class="lede">
+    一份基于第一性原理重构的 AI Gateway 全景图。整合 5/3 网关项目讨论、
+    LLM Observability 趋势研究、Token 路由蚁群通信类比、价格与自动结算演化路径,
+    给出 di-matrix.ai 在未来 18 个月内的业务模型、产品架构与 MVP 落地路径。
+  </p>
+  <div class="footer">
+    <span><strong>主体</strong>di-matrix.ai (HK) · di-matrix.com (Shanghai)</span>
+    <span><strong>窗口期</strong>2026.05 – 2027.11</span>
+    <span><strong>版本</strong>1.0 / 内部底稿</span>
+  </div>
+</div>
+
+<nav class="toc">
+  <h4>目录</h4>
+  <ol>
+    <li><a href="#s1"><span class="n">01</span>核心命题与战略定位</a></li>
+    <li><a href="#s2"><span class="n">02</span>业务架构图</a></li>
+    <li><a href="#s3"><span class="n">03</span>产品分层架构</a></li>
+    <li><a href="#s4"><span class="n">04</span>请求生命周期流程</a></li>
+    <li><a href="#s5"><span class="n">05</span>九大产品原语</a></li>
+    <li><a href="#s6"><span class="n">06</span>价格演化与结算矩阵</a></li>
+    <li><a href="#s7"><span class="n">07</span>双轨合规架构</a></li>
+    <li><a href="#s8"><span class="n">08</span>四阶段产品路线图</a></li>
+    <li><a href="#s9"><span class="n">09</span>关键风险与失败可能</a></li>
+    <li><a href="#s10"><span class="n">10</span>分阶段客户画像与购买驱动</a></li>
+  </ol>
+</nav>
+
+<div class="tldr">
+<span class="tldr-label">TL;DR</span>
+<h3>三句话讲清</h3>
+<p>当代所有 AI Token 路由产品都在解 1990 年代的问题——"如何更聪明地把请求转发出去"。它们差在性能、生态、合规、定价,但设计哲学是同一代。</p>
+<h3>跨代差异</h3>
+<p>把 gateway 从「转发器(router)」演化为「做市商(market maker)」——观测层 + 评估层 + 路由层闭环到一家产品里,quality 从二等信号提到一等公民,客户的反馈实时回到下一次路由决策。</p>
+<h3>窗口</h3>
+<p>OTel GenAI 半成熟、LLM-as-judge 工业化、multi-supplier 已默认、x402 自动支付协议落地——四个条件首次同时具备。<strong>2026.05–2027.11 是 di-matrix.ai 把这件事做出来的最后时间窗口</strong>,错过则成为"小一号的 Portkey"。</p>
+</div>
+
+<div class="metrics">
+  <div class="metric-card">
+    <div class="label">MVP 上线</div>
+    <div class="value">6<span class="unit">周</span></div>
+    <div class="sub">W1 W6 双轨供应链</div>
+  </div>
+  <div class="metric-card">
+    <div class="label">基础设施月成本</div>
+    <div class="value">350<span class="unit">~650 USD</span></div>
+    <div class="sub">80 客户量级以内</div>
+  </div>
+  <div class="metric-card">
+    <div class="label">差异化窗口</div>
+    <div class="value">12<span class="unit">~18 月</span></div>
+    <div class="sub">Portkey/Datadog 跟进前</div>
+  </div>
+  <div class="metric-card accent">
+    <div class="label">护城河</div>
+    <div class="value">信息素层</div>
+    <div class="sub">观测 + 评估 + 路由闭环</div>
+  </div>
+</div>
+
+<section id="s1">
+<div class="section-label"><span class="num">01</span>核心命题与战略定位</div>
+<h2>不要做小一号的 Portkey</h2>
+<p class="section-intro">
+当代 AI Token 路由产品分五个谱系,每个谱系的"天花板"由设计哲学决定。di-matrix.ai
+不应该硬碰这五条战线,而是抓住所有谱系都没解的问题——反馈环路不对称——
+作为跨代差异化的核心。
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 380" role="img" aria-labelledby="title1">
+<title id="title1">五大产品谱系定位图</title>
+<defs>
+<marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#612FE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<g transform="translate(40,30)">
+<text x="0" y="0" fill="#1A1A2E" font-size="13" font-weight="500">两条战略性问题(纵轴 / 横轴)</text>
+<text x="0" y="20" fill="#8A8AA0" font-size="11">纵 路由智能化 = 学习能力是否进路由层 · 横 客户匹配 = 是否服务企业级客户</text>
+</g>
+
+<line x1="80" y1="100" x2="80" y2="340" stroke="#E4E2F0" stroke-width="0.5"/>
+<line x1="80" y1="340" x2="1020" y2="340" stroke="#E4E2F0" stroke-width="0.5"/>
+<text x="46" y="120" fill="#5F5E5A" font-size="11" text-anchor="middle">智能</text>
+<text x="46" y="335" fill="#5F5E5A" font-size="11" text-anchor="middle">规则</text>
+<text x="86" y="362" fill="#5F5E5A" font-size="11">SMB</text>
+<text x="1010" y="362" fill="#5F5E5A" font-size="11" text-anchor="end">企业级</text>
+
+<line x1="80" y1="220" x2="1020" y2="220" stroke="#E4E2F0" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="550" y1="100" x2="550" y2="340" stroke="#E4E2F0" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<g>
+<rect x="120" y="280" width="170" height="46" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="205" y="300" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">A · 中文分销系</text>
+<text x="205" y="316" text-anchor="middle" fill="#444441" font-size="10">NewAPI · CCH · AiHubMix</text>
+</g>
+
+<g>
+<rect x="320" y="170" width="170" height="46" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="405" y="190" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">B · LLM-native proxy</text>
+<text x="405" y="206" text-anchor="middle" fill="#444441" font-size="10">LiteLLM · Portkey · Helicone</text>
+</g>
+
+<g>
+<rect x="600" y="220" width="170" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="685" y="240" text-anchor="middle" fill="#04342C" font-size="12" font-weight="500">C · API Gateway 延伸</text>
+<text x="685" y="256" text-anchor="middle" fill="#085041" font-size="10">Kong · APISIX · Higress</text>
+</g>
+
+<g>
+<rect x="600" y="120" width="170" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="685" y="140" text-anchor="middle" fill="#04342C" font-size="12" font-weight="500">D · Marketplace</text>
+<text x="685" y="156" text-anchor="middle" fill="#085041" font-size="10">OpenRouter · Together · Replicate</text>
+</g>
+
+<g>
+<rect x="820" y="170" width="180" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="910" y="190" text-anchor="middle" fill="#04342C" font-size="12" font-weight="500">E · 企业控制面</text>
+<text x="910" y="206" text-anchor="middle" fill="#085041" font-size="10">TrueFoundry · Bedrock AgentCore</text>
+</g>
+
+<g>
+<rect x="380" y="60" width="320" height="60" rx="14" fill="#EEEDFE" stroke="#612FE3" stroke-width="2"/>
+<text x="540" y="84" text-anchor="middle" fill="#26215C" font-size="14" font-weight="600">di-matrix.ai 的位置</text>
+<text x="540" y="104" text-anchor="middle" fill="#3C3489" font-size="11">学习驱动的路由 + 观测评估闭环 + 跨境合规</text>
+</g>
+
+<line x1="540" y1="120" x2="490" y2="170" stroke="#612FE3" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ar1)"/>
+<line x1="540" y1="120" x2="685" y2="170" stroke="#612FE3" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="540" y1="120" x2="685" y2="120" stroke="#612FE3" stroke-width="1" stroke-dasharray="4 3"/>
+
+<g transform="translate(40,160)">
+<text x="0" y="0" fill="#612FE3" font-size="11" font-weight="500">空白象限</text>
+<text x="0" y="16" fill="#5F5E5A" font-size="10">智能路由</text>
+<text x="0" y="30" fill="#5F5E5A" font-size="10">+ 跨 SMB/企业</text>
+<text x="0" y="44" fill="#5F5E5A" font-size="10">+ 闭环学习</text>
+</g>
+</svg>
+<div class="diagram-caption">图 1.1 · 五大产品谱系坐标系。di-matrix.ai 占据"智能 × 中端"空白象限</div>
+</div>
+
+<div class="callout-text">
+<strong>第一性原理</strong> · Token 路由不是网络路由的"加强版",它是一个完全不同的问题类。
+当代所有产品都用 latency / error rate / cost 三件代理信号决策,但真正决定用户满意度的
+quality 信号永远进不到决策回路。这是反馈环路不对称的根本表现。
+</div>
+
+</section>
+
+<section id="s2">
+<div class="section-label"><span class="num">02</span>业务架构图</div>
+<h2>三层主语 · 双轨主体 · 四类客户</h2>
+<p class="section-intro">
+基于 5/3 子函讨论的"白产 di-matrix.ai (HK) + 境内合规 di-matrix.com (Shanghai)"双轨架构,从客户、主体、变现三个维度组织业务。
+合规作为路由约束(不是 egress filter),从 day 0 就内置在架构里。
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 580" role="img" aria-labelledby="title2">
+<title id="title2">业务架构图</title>
+<defs>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#612FE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<g>
+<text x="40" y="32" fill="#1A1A2E" font-size="14" font-weight="500">客户层 · 四类目标客群</text>
+<text x="40" y="50" fill="#8A8AA0" font-size="11">按地理 + 合规 + 业务类型分,每类对应不同的主体接入</text>
+</g>
+
+<rect x="40" y="70" width="240" height="74" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="160" y="92" text-anchor="middle" fill="#26215C" font-size="13" font-weight="500">中国出海 SaaS 团队</text>
+<text x="160" y="111" text-anchor="middle" fill="#3C3489" font-size="11">业务在海外 · 主体在境内</text>
+<text x="160" y="128" text-anchor="middle" fill="#3C3489" font-size="11">需 SCC + 增值税专票</text>
+
+<rect x="290" y="70" width="240" height="74" rx="10" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="410" y="92" text-anchor="middle" fill="#4A1B0C" font-size="13" font-weight="500">HK 持牌金融 + ETF</text>
+<text x="410" y="111" text-anchor="middle" fill="#712B13" font-size="11">SFC Publisher 豁免</text>
+<text x="410" y="128" text-anchor="middle" fill="#712B13" font-size="11">PCI · 跨境合规叠加</text>
+
+<rect x="540" y="70" width="240" height="74" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="660" y="92" text-anchor="middle" fill="#04342C" font-size="13" font-weight="500">Agent 开发者 + Agentic SaaS</text>
+<text x="660" y="111" text-anchor="middle" fill="#085041" font-size="11">x402 自动结算客户</text>
+<text x="660" y="128" text-anchor="middle" fill="#085041" font-size="11">无账户 · 按调用付费</text>
+
+<rect x="790" y="70" width="240" height="74" rx="10" fill="#FBEAF0" stroke="#993556" stroke-width="0.5"/>
+<text x="910" y="92" text-anchor="middle" fill="#4B1528" font-size="13" font-weight="500">投资组合零号客户</text>
+<text x="910" y="111" text-anchor="middle" fill="#72243E" font-size="11">Di-Matrix · ETFONLY</text>
+<text x="910" y="128" text-anchor="middle" fill="#72243E" font-size="11">TempusTech 内部使用</text>
+
+<g>
+<text x="40" y="190" fill="#1A1A2E" font-size="14" font-weight="500">主体层 · 双轨独立运营</text>
+<text x="40" y="208" fill="#8A8AA0" font-size="11">合规作为路由约束向量,不是 egress filter。两套主体共享 routing primitives 但 identity 与合规标签不同</text>
+</g>
+
+<rect x="60" y="232" width="450" height="170" rx="14" fill="#FFFFFF" stroke="#612FE3" stroke-width="1.5"/>
+<rect x="60" y="232" width="450" height="32" rx="14" fill="#612FE3"/>
+<text x="80" y="253" fill="#FFFFFF" font-size="13" font-weight="600">di-matrix.ai · HK 主体(白产)</text>
+<text x="450" y="253" text-anchor="end" fill="#FFFFFF" font-size="11">SOC 2 Type II 路径</text>
+
+<text x="80" y="290" fill="#1A1A2E" font-size="12" font-weight="500">服务范围</text>
+<text x="80" y="308" fill="#4A4A6A" font-size="11">海外客户 · 香港主体 · 海外 LLM 全集</text>
+
+<text x="80" y="328" fill="#1A1A2E" font-size="12" font-weight="500">合规叙事</text>
+<text x="80" y="346" fill="#4A4A6A" font-size="11">DPA + SCC · GDPR · 跨境数据合规</text>
+
+<text x="80" y="366" fill="#1A1A2E" font-size="12" font-weight="500">差异化卖点</text>
+<text x="80" y="384" fill="#4A4A6A" font-size="11">闭环学习 · x402 + USDC · 低延迟 CN2</text>
+
+<rect x="570" y="232" width="450" height="170" rx="14" fill="#FFFFFF" stroke="#54618B" stroke-width="1.5"/>
+<rect x="570" y="232" width="450" height="32" rx="14" fill="#54618B"/>
+<text x="590" y="253" fill="#FFFFFF" font-size="13" font-weight="600">di-matrix.com · 境内主体(合规底线)</text>
+<text x="960" y="253" text-anchor="end" fill="#FFFFFF" font-size="11">PIPL · 算法备案路径</text>
+
+<text x="590" y="290" fill="#1A1A2E" font-size="12" font-weight="500">服务范围</text>
+<text x="590" y="308" fill="#4A4A6A" font-size="11">境内企业 · 仅备案模型(DeepSeek/Qwen)</text>
+
+<text x="590" y="328" fill="#1A1A2E" font-size="12" font-weight="500">合规叙事</text>
+<text x="590" y="346" fill="#4A4A6A" font-size="11">算法备案 + 安全评估 + ARMS 观测</text>
+
+<text x="590" y="366" fill="#1A1A2E" font-size="12" font-weight="500">差异化卖点</text>
+<text x="590" y="384" fill="#4A4A6A" font-size="11">人民币计费 · 增值税专票 · 内容安全</text>
+
+<line x1="160" y1="144" x2="200" y2="232" stroke="#612FE3" stroke-width="1" marker-end="url(#ar2)"/>
+<line x1="410" y1="144" x2="320" y2="232" stroke="#612FE3" stroke-width="1" marker-end="url(#ar2)"/>
+<line x1="660" y1="144" x2="450" y2="232" stroke="#612FE3" stroke-width="1" marker-end="url(#ar2)"/>
+<line x1="910" y1="144" x2="900" y2="232" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#ar2g)"/>
+<line x1="910" y1="144" x2="350" y2="232" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#ar2g)"/>
+
+<g>
+<text x="40" y="446" fill="#1A1A2E" font-size="14" font-weight="500">变现层 · 三种收入流叠加</text>
+</g>
+
+<rect x="40" y="466" width="320" height="84" rx="10" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="60" y="488" fill="#1C1C50" font-size="13" font-weight="500">流量层 · Pass-through 撮合费</text>
+<text x="60" y="508" fill="#4A4A6A" font-size="11">5% 平台费 · 锚点 OpenRouter 5.5%</text>
+<text x="60" y="525" fill="#4A4A6A" font-size="11">毛利低 · 但带流量数据 = 信息素</text>
+<text x="60" y="542" fill="#612FE3" font-size="11" font-weight="500">护城河:数据飞轮启动</text>
+
+<rect x="380" y="466" width="320" height="84" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="400" y="488" fill="#26215C" font-size="13" font-weight="500">订阅层 · 平台月费</text>
+<text x="400" y="508" fill="#3C3489" font-size="11">$49 / $249 / $999 三档</text>
+<text x="400" y="525" fill="#3C3489" font-size="11">SLA · 私有部署 · 合规模板</text>
+<text x="400" y="542" fill="#612FE3" font-size="11" font-weight="500">护城河:切换成本</text>
+
+<rect x="720" y="466" width="320" height="84" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="740" y="488" fill="#412402" font-size="13" font-weight="500">智能层 · 路由 + 评估 SaaS</text>
+<text x="740" y="508" fill="#633806" font-size="11">routing-as-a-service / eval-as-a-service</text>
+<text x="740" y="525" fill="#633806" font-size="11">按 trace 数 + 按 eval 次数计费</text>
+<text x="740" y="542" fill="#612FE3" font-size="11" font-weight="500">护城河:learning loop</text>
+</svg>
+<div class="diagram-caption">图 2.1 · 业务架构。客户 → 主体 → 变现三层正交,通过 routing primitives 共享底层</div>
+</div>
+
+</section>
+
+<section id="s3">
+<div class="section-label"><span class="num">03</span>产品分层架构</div>
+<h2>九层架构 · 三个时间尺度</h2>
+<p class="section-intro">
+产品按"决策延迟"分三个时间尺度:hot path(毫秒级,每请求都跑)、warm path(秒-分钟,准实时聚合)、
+cold path(分钟-天,学习与策略更新)。九层架构每层归属一个时间尺度,层间数据通过显式通道流转。
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 720" role="img" aria-labelledby="title3">
+<title id="title3">产品分层架构图</title>
+<defs>
+<marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#612FE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar3o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<g>
+<text x="40" y="28" fill="#1A1A2E" font-size="14" font-weight="500">三个时间尺度的纵向分层</text>
+<text x="40" y="46" fill="#8A8AA0" font-size="11">左侧色带 = hot path(粉) · warm path(紫) · cold path(蓝)</text>
+</g>
+
+<rect x="40" y="70" width="6" height="240" fill="#D4537E" rx="3"/>
+<text x="56" y="84" fill="#993556" font-size="11" font-weight="500" letter-spacing="0.1em">HOT PATH · &lt; 10ms</text>
+
+<rect x="56" y="92" width="970" height="56" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="74" y="114" fill="#4B1528" font-size="13" font-weight="500">L1 · 协议适配层 — Native Protocol Fidelity</text>
+<text x="74" y="132" fill="#72243E" font-size="11">OpenAI / Anthropic / Gemini / Bedrock 双向无损翻译 · 内部 schema = OTel GenAI superset</text>
+
+<rect x="56" y="156" width="970" height="56" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="74" y="178" fill="#4B1528" font-size="13" font-weight="500">L2 · 请求理解层 — Content-Addressable Routing</text>
+<text x="74" y="196" fill="#72243E" font-size="11">语义嵌入 · 任务分类 · token 估计 · PII 扫描 · agent goal context 解析</text>
+
+<rect x="56" y="220" width="970" height="80" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="74" y="242" fill="#4B1528" font-size="13" font-weight="500">L3 · 路由决策层 — 多目标约束求解</text>
+<text x="74" y="260" fill="#72243E" font-size="11">读策略表 → 合规约束筛候选 → quality + cost + latency Pareto frontier 选最优</text>
+<text x="74" y="280" fill="#26215C" font-size="11" font-weight="500">关键:决策不学习(在 hot path) · 学习在 cold path 异步更新策略表</text>
+
+<rect x="40" y="320" width="6" height="160" fill="#7F77DD" rx="3"/>
+<text x="56" y="334" fill="#534AB7" font-size="11" font-weight="500" letter-spacing="0.1em">EXECUTION · &lt; 100ms + LLM RT</text>
+
+<rect x="56" y="342" width="970" height="56" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="74" y="364" fill="#26215C" font-size="13" font-weight="500">L4 · 凭证管理层 — 三轴解耦 Identity / Billing / Routing</text>
+<text x="74" y="382" fill="#3C3489" font-size="11">SSO + Team + BYOK + Virtual Key · KMS/HSM 加密 · 凭据不落 Postgres</text>
+
+<rect x="56" y="406" width="970" height="56" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="74" y="428" fill="#26215C" font-size="13" font-weight="500">L5 · 执行层 — 流式转发 · KV cache 感知</text>
+<text x="74" y="446" fill="#3C3489" font-size="11">SSE / WebSocket · Anthropic prompt cache control · session affinity · provider failover</text>
+
+<rect x="40" y="488" width="6" height="160" fill="#378ADD" rx="3"/>
+<text x="56" y="502" fill="#185FA5" font-size="11" font-weight="500" letter-spacing="0.1em">WARM + COLD PATH · 分钟–天</text>
+
+<rect x="56" y="510" width="970" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="74" y="532" fill="#042C53" font-size="13" font-weight="500">L6 · 观测层 — Eval 作为一等 Span (信息素发射)</text>
+<text x="74" y="550" fill="#0C447C" font-size="11">每条 trace 用 OTel GenAI schema 落 ClickHouse · LLM-as-judge 抽样 · gen_ai.evaluation.result</text>
+
+<rect x="56" y="574" width="970" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="74" y="596" fill="#042C53" font-size="13" font-weight="500">L7 · 信息素层 — Stigmergic State (共享衰减信号)</text>
+<text x="74" y="614" fill="#0C447C" font-size="11">Redis 实时 + ClickHouse 历史 · provider health · cost rate · quality score · cache hit rate</text>
+
+<rect x="56" y="638" width="970" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+<text x="74" y="660" fill="#042C53" font-size="13" font-weight="500">L8 · 反馈层 — 学习驱动策略更新</text>
+<text x="74" y="678" fill="#0C447C" font-size="11">contextual bandit · 每 5min 重建路由策略表 · 推送到 hot path L3</text>
+
+<line x1="940" y1="694" x2="940" y2="220" stroke="#BA7517" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ar3o)"/>
+<text x="954" y="450" fill="#BA7517" font-size="11" font-weight="500" transform="rotate(90 954 450)">闭环</text>
+</svg>
+<div class="diagram-caption">图 3.1 · 九层架构。L6→L7→L8 信息素闭环 → L3 路由决策(虚线橙色)是跨代差异的物理实现</div>
+</div>
+
+<div class="highlight">
+<h4>为什么这是跨代差异</h4>
+<p>当代产品(LiteLLM/Portkey/OpenRouter)在 L1-L5 已经做到位,但 L6/L7/L8 不在产品边界内——观测层是
+Langfuse 卖,评估层是 Braintrust 卖,gateway 自己只做 L1-L5。<strong>结果是观测的数据不进路由的决策</strong>。
+di-matrix.ai 在产品边界内闭合 L6→L7→L8→L3,这是当代任何产品都没做到的事情。</p>
+</div>
+
+</section>
+
+<section id="s4">
+<div class="section-label"><span class="num">04</span>请求生命周期流程</div>
+<h2>从客户调用到 cold path 学习</h2>
+<p class="section-intro">
+单个请求触达 di-matrix.ai 后会经过 14 步流程,横跨 hot path / warm path / cold path 三个时间尺度。
+关键在于 step 12-14:trace 通过 LLM-as-judge 评估后,反馈结果异步回流到信息素层,影响下一个相似请求的路由决策。
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 760" role="img" aria-labelledby="title4">
+<title id="title4">请求生命周期流程图</title>
+<defs>
+<marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#612FE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar4o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<g>
+<rect x="40" y="40" width="200" height="44" rx="22" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="140" y="66" text-anchor="middle" fill="#2C2C2A" font-size="13" font-weight="500">客户 · Agent · SDK</text>
+</g>
+
+<line x1="240" y1="62" x2="290" y2="62" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="265" y="56" text-anchor="middle" fill="#612FE3" font-size="10" font-weight="500">①</text>
+
+<rect x="290" y="40" width="180" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="380" y="58" text-anchor="middle" fill="#4B1528" font-size="12" font-weight="500">L1 协议识别归一</text>
+<text x="380" y="74" text-anchor="middle" fill="#72243E" font-size="10">OpenAI/Anthropic/Gemini</text>
+
+<line x1="470" y1="62" x2="520" y2="62" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="495" y="56" text-anchor="middle" fill="#612FE3" font-size="10" font-weight="500">②</text>
+
+<rect x="520" y="40" width="180" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="610" y="58" text-anchor="middle" fill="#4B1528" font-size="12" font-weight="500">L2 请求指纹</text>
+<text x="610" y="74" text-anchor="middle" fill="#72243E" font-size="10">embedding · task_type · PII</text>
+
+<line x1="700" y1="62" x2="750" y2="62" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="725" y="56" text-anchor="middle" fill="#612FE3" font-size="10" font-weight="500">③</text>
+
+<rect x="750" y="40" width="200" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.5"/>
+<text x="850" y="58" text-anchor="middle" fill="#4B1528" font-size="12" font-weight="500">L4 身份鉴权 + 预算</text>
+<text x="850" y="74" text-anchor="middle" fill="#72243E" font-size="10">JWT · BYOK · budget gate</text>
+
+<line x1="850" y1="84" x2="850" y2="120" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="864" y="106" fill="#612FE3" font-size="10" font-weight="500">④</text>
+
+<rect x="380" y="120" width="570" height="74" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="665" y="142" text-anchor="middle" fill="#26215C" font-size="14" font-weight="600">L3 · 路由决策核心</text>
+<text x="665" y="160" text-anchor="middle" fill="#3C3489" font-size="11">合规约束筛候选 → 信息素策略表查询 → Pareto 多目标求解</text>
+<text x="665" y="180" text-anchor="middle" fill="#612FE3" font-size="11" font-weight="500">输出 (provider, model, key, region, max_bid)</text>
+
+<line x1="380" y1="157" x2="320" y2="220" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ar4)"/>
+<text x="332" y="190" fill="#534AB7" font-size="10" font-weight="500">⑤ 读</text>
+
+<rect x="180" y="220" width="240" height="74" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="300" y="242" text-anchor="middle" fill="#042C53" font-size="13" font-weight="500">L7 信息素状态(Redis)</text>
+<text x="300" y="260" text-anchor="middle" fill="#0C447C" font-size="10">provider_health · cost_signal</text>
+<text x="300" y="276" text-anchor="middle" fill="#0C447C" font-size="10">quality_score · cache_state</text>
+
+<line x1="665" y1="194" x2="665" y2="240" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="678" y="220" fill="#612FE3" font-size="10" font-weight="500">⑥</text>
+
+<rect x="540" y="240" width="250" height="60" rx="10" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="665" y="262" text-anchor="middle" fill="#26215C" font-size="13" font-weight="500">L5 执行 · 流式转发</text>
+<text x="665" y="280" text-anchor="middle" fill="#3C3489" font-size="10">SSE 透传 · KV cache 引导 · failover</text>
+
+<line x1="790" y1="270" x2="850" y2="270" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="820" y="262" text-anchor="middle" fill="#612FE3" font-size="10" font-weight="500">⑦</text>
+
+<rect x="850" y="240" width="180" height="60" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="940" y="262" text-anchor="middle" fill="#2C2C2A" font-size="13" font-weight="500">上游 Provider</text>
+<text x="940" y="280" text-anchor="middle" fill="#444441" font-size="10">OpenAI / DeepSeek / Claude</text>
+
+<line x1="940" y1="300" x2="940" y2="335" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="954" y="320" fill="#612FE3" font-size="10" font-weight="500">⑧</text>
+
+<rect x="850" y="335" width="180" height="44" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+<text x="940" y="353" text-anchor="middle" fill="#26215C" font-size="12" font-weight="500">响应回流</text>
+<text x="940" y="368" text-anchor="middle" fill="#3C3489" font-size="10">stream tokens 实时下发</text>
+
+<line x1="850" y1="357" x2="240" y2="357" stroke="#612FE3" stroke-width="1.5" marker-end="url(#ar4)"/>
+<text x="540" y="350" text-anchor="middle" fill="#612FE3" font-size="10" font-weight="500">⑨ 客户拿到流式响应(完成 hot path)</text>
+
+<line x1="60" y1="86" x2="60" y2="357" stroke="#612FE3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="60" y1="357" x2="240" y2="357" stroke="#612FE3" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ar4)"/>
+
+<line x1="440" y1="40" x2="440" y2="20" stroke="#E4E2F0" stroke-width="0.5"/>
+<line x1="440" y1="20" x2="1040" y2="20" stroke="#E4E2F0" stroke-width="0.5"/>
+<line x1="1040" y1="20" x2="1040" y2="400" stroke="#E4E2F0" stroke-width="0.5"/>
+
+<line x1="40" y1="420" x2="1040" y2="420" stroke="#7F77DD" stroke-width="0.5" stroke-dasharray="6 4"/>
+<text x="60" y="436" fill="#7F77DD" font-size="11" font-weight="500" letter-spacing="0.1em">HOT PATH ↑ · ↓ WARM + COLD PATH(异步)</text>
+
+<rect x="40" y="460" width="220" height="60" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="150" y="482" text-anchor="middle" fill="#042C53" font-size="13" font-weight="500">L6 trace 落库</text>
+<text x="150" y="500" text-anchor="middle" fill="#0C447C" font-size="10">OTel GenAI · ClickHouse</text>
+<text x="150" y="514" text-anchor="middle" fill="#0C447C" font-size="10">⑩ 全部 trace · sample 10% eval</text>
+
+<line x1="260" y1="490" x2="310" y2="490" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar4o)"/>
+<text x="285" y="484" text-anchor="middle" fill="#BA7517" font-size="10" font-weight="500">⑪</text>
+
+<rect x="310" y="460" width="220" height="60" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="420" y="482" text-anchor="middle" fill="#412402" font-size="13" font-weight="500">LLM-as-judge eval</text>
+<text x="420" y="500" text-anchor="middle" fill="#633806" font-size="10">DeepSeek V4-Flash / Haiku</text>
+<text x="420" y="514" text-anchor="middle" fill="#633806" font-size="10">输出 quality score 0-1</text>
+
+<line x1="530" y1="490" x2="580" y2="490" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar4o)"/>
+<text x="555" y="484" text-anchor="middle" fill="#BA7517" font-size="10" font-weight="500">⑫</text>
+
+<rect x="580" y="460" width="220" height="60" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="690" y="482" text-anchor="middle" fill="#412402" font-size="13" font-weight="500">用户反馈聚合</text>
+<text x="690" y="500" text-anchor="middle" fill="#633806" font-size="10">thumbs · 复制 · retention</text>
+<text x="690" y="514" text-anchor="middle" fill="#633806" font-size="10">融合 quality 总分</text>
+
+<line x1="800" y1="490" x2="850" y2="490" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar4o)"/>
+<text x="825" y="484" text-anchor="middle" fill="#BA7517" font-size="10" font-weight="500">⑬</text>
+
+<rect x="850" y="460" width="180" height="60" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="940" y="482" text-anchor="middle" fill="#412402" font-size="13" font-weight="500">L7 信息素更新</text>
+<text x="940" y="500" text-anchor="middle" fill="#633806" font-size="10">指数衰减 · 最新观测</text>
+<text x="940" y="514" text-anchor="middle" fill="#633806" font-size="10">写回 Redis</text>
+
+<line x1="940" y1="520" x2="940" y2="565" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar4o)"/>
+<text x="954" y="546" fill="#BA7517" font-size="10" font-weight="500">⑭</text>
+
+<rect x="200" y="565" width="780" height="78" rx="14" fill="#1C1C50"/>
+<rect x="200" y="565" width="6" height="78" fill="#612FE3"/>
+<text x="220" y="590" fill="#FFFFFF" font-size="14" font-weight="600">L8 · 反馈层 · 策略表重建 — 这是闭环关键</text>
+<text x="220" y="610" fill="#D8D1FF" font-size="11">每 5 分钟运行 contextual bandit:对每个 (route_key_cluster, model) 元组重新计算偏好评分</text>
+<text x="220" y="628" fill="#D8D1FF" font-size="11">输出新的策略表 → 推送 hot path L3 → 下次相似请求会用更新后的偏好做决策</text>
+
+<line x1="590" y1="643" x2="590" y2="700" stroke="#967AFF" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar4)"/>
+
+<rect x="200" y="700" width="780" height="36" rx="18" fill="#FFFFFF" stroke="#612FE3" stroke-width="1.5"/>
+<text x="590" y="724" text-anchor="middle" fill="#26215C" font-size="13" font-weight="500">回到 hot path · 下次相似请求会用更新后的偏好</text>
+</svg>
+<div class="diagram-caption">图 4.1 · 14 步请求生命周期。紫色实线 = hot path 同步流 · 橙色实线 = cold path 异步学习</div>
+</div>
+
+</section>
+
+<section id="s5">
+<div class="section-label"><span class="num">05</span>九大产品原语</div>
+<h2>每条原语都对应一个具体的当代缺陷</h2>
+<p class="section-intro">
+不是"功能列表",是从九个共有缺陷推出来的架构原语。每条都明确"破"什么、"立"什么。
+表格里"实现优先级"标注 MVP / V2 / V3,确保不在 MVP 阶段过度设计。
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th style="width:18%">原语</th>
+  <th style="width:30%">破(对应缺陷)</th>
+  <th style="width:32%">立(工程实现)</th>
+  <th style="width:10%">优先级</th>
+  <th style="width:10%">阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>4.1 内容寻址路由</strong></td>
+  <td>反馈环路不对称 · agent 上下文丢失</td>
+  <td>路由 key = embedding + task + 用户 + 约束 · 客户 model 字段降级为 hint</td>
+  <td><span class="tag tag-should">应做</span></td>
+  <td><span class="tag tag-later">V2</span></td>
+</tr>
+<tr>
+  <td><strong>4.2 双层调度器</strong></td>
+  <td>路由器自身不学习</td>
+  <td>Hot path 查表 · Cold path 每 5min 用 contextual bandit 重建</td>
+  <td><span class="tag tag-should">应做</span></td>
+  <td><span class="tag tag-later">V2</span></td>
+</tr>
+<tr>
+  <td><strong>4.3 Eval 一等公民</strong></td>
+  <td>quality 是二等信号</td>
+  <td>每 trace 异步触发 LLM-as-judge · OTel <code>gen_ai.evaluation.result</code></td>
+  <td><span class="tag tag-must">必做</span></td>
+  <td><span class="tag tag-now">MVP+</span></td>
+</tr>
+<tr>
+  <td><strong>4.4 信息素状态</strong></td>
+  <td>路由状态分散无衰减</td>
+  <td>统一 Signal Layer (Redis + ClickHouse) · 多种半衰期 · 实时可读</td>
+  <td><span class="tag tag-must">必做</span></td>
+  <td><span class="tag tag-now">MVP</span></td>
+</tr>
+<tr>
+  <td><strong>4.5 三轴解耦</strong></td>
+  <td>身份/计费/路由混淆</td>
+  <td>Identity Layer / Billing Layer / Routing Layer 三个独立策略层 · 显式 resolve 关系</td>
+  <td><span class="tag tag-must">必做</span></td>
+  <td><span class="tag tag-now">MVP schema</span></td>
+</tr>
+<tr>
+  <td><strong>4.6 协议保真</strong></td>
+  <td>OpenAI compat 损语义</td>
+  <td>3-5 家头部 provider 双向无损翻译 · OTel GenAI 内部 schema</td>
+  <td><span class="tag tag-should">应做</span></td>
+  <td><span class="tag tag-later">V3</span></td>
+</tr>
+<tr>
+  <td><strong>4.7 KV cache 感知</strong></td>
+  <td>provider 端 cache 不利用</td>
+  <td>session affinity · prefix-aware 拆分 · cache_control 主动设置</td>
+  <td><span class="tag tag-must">必做</span></td>
+  <td><span class="tag tag-later">V2</span></td>
+</tr>
+<tr>
+  <td><strong>4.8 Goal 上下文传播</strong></td>
+  <td>不知 agent 在做什么</td>
+  <td>读取 OTel <code>traceparent</code> · <code>gen_ai.agent.id</code> 进路由决策</td>
+  <td><span class="tag tag-could">可做</span></td>
+  <td><span class="tag tag-later">V3</span></td>
+</tr>
+<tr>
+  <td><strong>4.9 合规作为约束</strong></td>
+  <td>合规是 egress filter</td>
+  <td>每个 provider 带合规标签向量 · 路由先做约束求解再优化</td>
+  <td><span class="tag tag-must">必做</span></td>
+  <td><span class="tag tag-now">MVP</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section id="s6">
+<div class="section-label"><span class="num">06</span>价格演化与结算矩阵</div>
+<h2>从静态价目表到 token 现货市场</h2>
+<p class="section-intro">
+价格不是静态参数,是 latency / quality 同等地位的实时 metric。当 x402 协议把 USDC 自动结算
+变成 HTTP 标准,gateway 的角色从"代理"升级为"做市商"。两条轴交叉的 16 格里,有 4 格是
+当前空白但 12-36 个月内必然出现的位置。
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 540" role="img" aria-labelledby="title6">
+<title id="title6">价格 × 结算二维矩阵</title>
+
+<g>
+<text x="40" y="28" fill="#1A1A2E" font-size="14" font-weight="500">价格演化(纵)× 结算方式(横)16 格图景</text>
+<text x="40" y="46" fill="#8A8AA0" font-size="11">当前所有产品在 L0/P0-P1 区域 · ★ 标记的格子是 12-36 个月内必然出现的空白位置</text>
+</g>
+
+<g>
+<text x="190" y="84" text-anchor="middle" fill="#5F5E5A" font-size="12" font-weight="500">P0 预付费</text>
+<text x="190" y="98" fill="#8A8AA0" font-size="10" text-anchor="middle">余额扣减</text>
+<text x="410" y="84" text-anchor="middle" fill="#5F5E5A" font-size="12" font-weight="500">P1 订阅 + 后付费</text>
+<text x="410" y="98" fill="#8A8AA0" font-size="10" text-anchor="middle">Stripe 月度</text>
+<text x="630" y="84" text-anchor="middle" fill="#5F5E5A" font-size="12" font-weight="500">P2 x402 / USDC</text>
+<text x="630" y="98" fill="#8A8AA0" font-size="10" text-anchor="middle">HTTP 402 即时</text>
+<text x="850" y="84" text-anchor="middle" fill="#5F5E5A" font-size="12" font-weight="500">P3 全自治</text>
+<text x="850" y="98" fill="#8A8AA0" font-size="10" text-anchor="middle">agent commerce</text>
+</g>
+
+<g>
+<text x="80" y="168" text-anchor="end" fill="#5F5E5A" font-size="12" font-weight="500">L0 静态价目</text>
+<text x="80" y="184" text-anchor="end" fill="#8A8AA0" font-size="10">查表算 cost</text>
+
+<text x="80" y="248" text-anchor="end" fill="#5F5E5A" font-size="12" font-weight="500">L1 动态信号</text>
+<text x="80" y="264" text-anchor="end" fill="#8A8AA0" font-size="10">cache · 拥塞</text>
+
+<text x="80" y="328" text-anchor="end" fill="#5F5E5A" font-size="12" font-weight="500">L2 spot 市场</text>
+<text x="80" y="344" text-anchor="end" fill="#8A8AA0" font-size="10">撮合定价</text>
+
+<text x="80" y="408" text-anchor="end" fill="#5F5E5A" font-size="12" font-weight="500">L3 per-call 拍卖</text>
+<text x="80" y="424" text-anchor="end" fill="#8A8AA0" font-size="10">max_bid 出价</text>
+</g>
+
+<g>
+<rect x="100" y="120" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="190" y="155" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">当代主流</text>
+<text x="190" y="175" text-anchor="middle" fill="#444441" font-size="10">NewAPI · CCH · 中转站</text>
+
+<rect x="320" y="120" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="410" y="155" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">SaaS 标配</text>
+<text x="410" y="175" text-anchor="middle" fill="#444441" font-size="10">Portkey · LiteLLM</text>
+
+<rect x="540" y="120" width="180" height="80" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="630" y="155" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">x402 endpoint</text>
+<text x="630" y="175" text-anchor="middle" fill="#633806" font-size="10">早期 PoC · agent 进场</text>
+
+<rect x="760" y="120" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="850" y="155" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">早期 PoC</text>
+<text x="850" y="175" text-anchor="middle" fill="#444441" font-size="10">CB AgentKit · World ID</text>
+</g>
+
+<g>
+<rect x="100" y="200" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="190" y="235" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">罕见</text>
+<text x="190" y="255" text-anchor="middle" fill="#444441" font-size="10">部分 cache 折扣传递</text>
+
+<rect x="320" y="200" width="180" height="80" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="410" y="235" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">可见(OpenRouter)</text>
+<text x="410" y="255" text-anchor="middle" fill="#633806" font-size="10">auto/floor/nitro 三档</text>
+
+<rect x="540" y="200" width="180" height="80" rx="8" fill="#EEEDFE" stroke="#612FE3" stroke-width="2"/>
+<text x="630" y="240" text-anchor="middle" fill="#26215C" font-size="13" font-weight="600">★ 高潜力 · 差异化窗口</text>
+<text x="630" y="260" text-anchor="middle" fill="#3C3489" font-size="10">L1 + P2 = di-matrix.ai 卡位</text>
+
+<rect x="760" y="200" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="850" y="235" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">未现</text>
+</g>
+
+<g>
+<rect x="100" y="280" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="190" y="315" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">不存在</text>
+
+<rect x="320" y="280" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="410" y="315" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">不存在</text>
+
+<rect x="540" y="280" width="180" height="80" rx="8" fill="#EEEDFE" stroke="#612FE3" stroke-width="2"/>
+<text x="630" y="320" text-anchor="middle" fill="#26215C" font-size="13" font-weight="600">★★ 真市场</text>
+<text x="630" y="340" text-anchor="middle" fill="#3C3489" font-size="10">spot + USDC 即时结算</text>
+
+<rect x="760" y="280" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="850" y="315" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">未现</text>
+</g>
+
+<g>
+<rect x="100" y="360" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="190" y="395" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">不存在</text>
+
+<rect x="320" y="360" width="180" height="80" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="410" y="395" text-anchor="middle" fill="#2C2C2A" font-size="12" font-weight="500">不存在</text>
+
+<rect x="540" y="360" width="180" height="80" rx="8" fill="#EEEDFE" stroke="#612FE3" stroke-width="2"/>
+<text x="630" y="400" text-anchor="middle" fill="#26215C" font-size="13" font-weight="600">★★ token 现货</text>
+<text x="630" y="420" text-anchor="middle" fill="#3C3489" font-size="10">每 call 一次微型拍卖</text>
+
+<rect x="760" y="360" width="180" height="80" rx="8" fill="#EEEDFE" stroke="#612FE3" stroke-width="2"/>
+<text x="850" y="400" text-anchor="middle" fill="#2C2C2A" font-size="13" font-weight="600">★★★ 终态</text>
+<text x="850" y="420" text-anchor="middle" fill="#3C3489" font-size="10">全自治 agent 经济</text>
+</g>
+
+<rect x="100" y="470" width="840" height="50" rx="10" fill="#1C1C50"/>
+<text x="120" y="492" fill="#FFFFFF" font-size="13" font-weight="600">di-matrix.ai 落点路径</text>
+<text x="120" y="510" fill="#D8D1FF" font-size="11">L0+P0(MVP)→ L0+P1(V2)→ L1+P2(V3 跨代差异)→ L2+P2(V4 流动性护城河)</text>
+</svg>
+<div class="diagram-caption">图 6.1 · 价格(纵)× 结算(横)16 格矩阵。紫色加粗框 = di-matrix.ai 应卡位的空白象限</div>
+</div>
+
+<div class="two-col">
+<div class="col-card">
+<h4>x402 现状(2026.05)</h4>
+<p>Linux Foundation 2026.04.02 正式接管 · 创始成员 22 家含 Stripe / Visa / Mastercard / AWS / Google。
+截至 2026.04 累计 1.65 亿笔交易、$5000 万累计量,平均每笔 $0.30。AWS Bedrock AgentCore Payments
+2026.05 预览,agent 收到 402 后 USDC 自动签名重发,无需自定义代码。</p>
+</div>
+<div class="col-card">
+<h4>对 di-matrix.ai 的硬约束</h4>
+<p>12-18 个月内,提供 x402 endpoint 不再是"早期采用",是基础假设。任何在 AWS / Cloudflare / Solana
+上跑的 agent 客户进来,默认期望你能 402 + USDC 即时结算。如果只支持预付费/订阅,这部分客群直接绕过。
+但 USDC 在境内不合法 · 仅 di-matrix.ai 提供。</p>
+</div>
+</div>
+
+</section>
+
+<section id="s7">
+<div class="section-label"><span class="num">07</span>双轨合规架构</div>
+<h2>同一套 routing primitives · 不同合规约束向量</h2>
+<p class="section-intro">
+"di-matrix.ai (HK 白产) + di-matrix.com (境内合规)"在第一性原理框架下,不是两套基础设施——是同一套 routing primitives,
+但 identity 层 + 合规约束层不同。这是 4.5 三轴解耦 + 4.9 合规作为约束的物理实现。
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 480" role="img" aria-labelledby="title7">
+<title id="title7">双轨合规架构图</title>
+<defs>
+<marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#612FE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<rect x="40" y="40" width="450" height="400" rx="14" fill="#FFFFFF" stroke="#612FE3" stroke-width="1.5"/>
+<rect x="40" y="40" width="450" height="36" rx="14" fill="#612FE3"/>
+<text x="60" y="63" fill="#FFFFFF" font-size="14" font-weight="600">di-matrix.ai · HK 主体</text>
+<text x="475" y="63" text-anchor="end" fill="#FFFFFF" font-size="11">白产 · 完整 LLM 矩阵</text>
+
+<rect x="60" y="92" width="410" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="78" y="112" fill="#26215C" font-size="12" font-weight="500">客户层</text>
+<text x="78" y="130" fill="#3C3489" font-size="11">海外 SaaS · agent 开发者 · 跨境企业</text>
+
+<rect x="60" y="152" width="410" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="78" y="172" fill="#26215C" font-size="12" font-weight="500">合规约束向量</text>
+<text x="78" y="190" fill="#3C3489" font-size="11">data_residency=hk/sg · pii=high · jurisdiction=overseas</text>
+
+<rect x="60" y="212" width="410" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="78" y="232" fill="#26215C" font-size="12" font-weight="500">候选 provider 集</text>
+<text x="78" y="250" fill="#3C3489" font-size="11">OpenAI · Anthropic · Gemini · DeepSeek · Qwen 全集</text>
+
+<rect x="60" y="272" width="410" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="78" y="292" fill="#26215C" font-size="12" font-weight="500">结算路径</text>
+<text x="78" y="310" fill="#3C3489" font-size="11">P0 预付 + P1 Stripe 订阅 + P2 x402/USDC</text>
+
+<rect x="60" y="332" width="410" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="78" y="352" fill="#26215C" font-size="12" font-weight="500">观测 backend</text>
+<text x="78" y="370" fill="#3C3489" font-size="11">Langfuse Cloud / 自托管 · OTel GenAI</text>
+
+<rect x="60" y="392" width="410" height="36" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="265" y="415" text-anchor="middle" fill="#501313" font-size="11" font-weight="500">禁止接入境内用户 · IP 检测拦截</text>
+
+<rect x="590" y="40" width="450" height="400" rx="14" fill="#FFFFFF" stroke="#54618B" stroke-width="1.5"/>
+<rect x="590" y="40" width="450" height="36" rx="14" fill="#54618B"/>
+<text x="610" y="63" fill="#FFFFFF" font-size="14" font-weight="600">di-matrix.com · 境内主体</text>
+<text x="1025" y="63" text-anchor="end" fill="#FFFFFF" font-size="11">合规白产 · 仅备案模型</text>
+
+<rect x="610" y="92" width="410" height="48" rx="8" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="628" y="112" fill="#1C1C50" font-size="12" font-weight="500">客户层</text>
+<text x="628" y="130" fill="#3C426D" font-size="11">境内 SaaS · 国企 · 持证金融 · 政务</text>
+
+<rect x="610" y="152" width="410" height="48" rx="8" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="628" y="172" fill="#1C1C50" font-size="12" font-weight="500">合规约束向量</text>
+<text x="628" y="190" fill="#3C426D" font-size="11">filing=cn_filed · data_residency=cn_only · pii=medium</text>
+
+<rect x="610" y="212" width="410" height="48" rx="8" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="628" y="232" fill="#1C1C50" font-size="12" font-weight="500">候选 provider 集</text>
+<text x="628" y="250" fill="#3C426D" font-size="11">DeepSeek · Qwen · 智谱 · MiniMax · 文心(已备案子集)</text>
+
+<rect x="610" y="272" width="410" height="48" rx="8" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="628" y="292" fill="#1C1C50" font-size="12" font-weight="500">结算路径</text>
+<text x="628" y="310" fill="#3C426D" font-size="11">人民币预付 + 月度对公转账 + 增值税专票</text>
+
+<rect x="610" y="332" width="410" height="48" rx="8" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="628" y="352" fill="#1C1C50" font-size="12" font-weight="500">观测 backend</text>
+<text x="628" y="370" fill="#3C426D" font-size="11">阿里云 ARMS · SLS · 内容安全(强制)</text>
+
+<rect x="610" y="392" width="410" height="36" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="815" y="415" text-anchor="middle" fill="#04342C" font-size="11" font-weight="500">算法备案 + 安全评估 + 用户日志 ≥ 6 个月</text>
+</svg>
+<div class="diagram-caption">图 7.1 · 双轨合规架构。同一套路由原语,通过约束向量差异分流到不同的 provider 集与结算路径</div>
+</div>
+
+<div class="callout-text">
+<strong>关键判断</strong> · 这两套主体不能共享 trace 数据。即便模型在境内,把 trace 推到境外
+Langfuse Cloud 同样属于个人信息出境。事实方案是 OTel Collector 在境内做 PII redaction 后再分流境外存档。
+</div>
+
+</section>
+
+<section id="s8">
+<div class="section-label"><span class="num">08</span>四阶段产品路线图</div>
+<h2>从过桥池起步 · 到 token 现货市场</h2>
+<p class="section-intro">
+对照 5/3 子函讨论的"先开张做生意"精神,MVP 阶段不做差异化原语,但 schema 必须留出空间。
+信息素层从 day 0 就当观测系统设计——这是后期所有差异化的物理基础。
+</p>
+
+<div class="timeline">
+
+<div class="phase">
+<div class="num">PHASE 1</div>
+<h4>MVP · 双轨供应链</h4>
+<div class="when">W1 W6 · 2026.05 06</div>
+<ul>
+<li>NewAPI fork + 过桥池(轻网 + 3 中转站)</li>
+<li>schema 留出 settlement_method / max_bid / payer_id 空字段</li>
+<li>OTel GenAI trace 落 ClickHouse</li>
+<li>合规标签写入每个 channel</li>
+<li>P0 预付费 + 人民币 + 增值税专票</li>
+</ul>
+</div>
+
+<div class="phase">
+<div class="num">PHASE 2</div>
+<h4>V2 · 信息素启动</h4>
+<div class="when">M3 M6 · 2026.07 11</div>
+<ul>
+<li>Stripe Subscription · L0+P1 完整</li>
+<li>L1 dynamic price signal 进 hot path</li>
+<li>LLM-as-judge 抽样 5-10% trace eval</li>
+<li>客户 dashboard 展示 quality 趋势</li>
+<li>cache 命中省钱报表(差异化卖点)</li>
+</ul>
+</div>
+
+<div class="phase featured">
+<div class="num">PHASE 3</div>
+<h4>V3 · 跨代差异点</h4>
+<div class="when">M6 M12 · 2026.12 27.05</div>
+<ul>
+<li>x402 endpoint 上线(L0+P2)</li>
+<li>cold path 学习 + 策略表自动重建</li>
+<li>RouteLLM-lite 内容寻址路由</li>
+<li>三轴解耦正式分离 + KMS BYOK</li>
+<li>SOC 2 Type II 启动</li>
+</ul>
+</div>
+
+<div class="phase">
+<div class="num">PHASE 4</div>
+<h4>V4 · 流动性护城河</h4>
+<div class="when">M12+ · 2027.06 后</div>
+<ul>
+<li>L2 撮合市场或退守 L1+P2 深耕</li>
+<li>per-call max_bid 拍卖(实验)</li>
+<li>MCP gateway · agent governance</li>
+<li>HIPAA / PCI-DSS 完整合规栈</li>
+<li>境内主体上线企业控制面</li>
+</ul>
+</div>
+
+</div>
+
+<h3>关键 schema 决定 — Day 1 必须做对的事</h3>
+<div class="callout-text">
+MVP 阶段不做差异化原语,但有四个 schema 决定必须 day 1 做对——它们决定后期能不能平滑演进:
+<br><br>
+<strong>1. billing 表</strong> · 加 <code>settlement_method</code> 字段,值域 <code>['prepaid','subscription','x402_usdc']</code>,
+MVP 期全填 <code>prepaid</code>。<br>
+<strong>2. request 表</strong> · 加 <code>max_bid_per_million_input</code> / <code>max_bid_per_million_output</code> /
+<code>quality_floor</code> 字段,MVP 期全填 NULL。<br>
+<strong>3. price_signal 表</strong> · 跟 trace 表分开,记录每个 (provider, model, t) 的 effective_rate · cache_factor · congestion——为 L1 留数据。<br>
+<strong>4. provider_capability 表</strong> · 加合规标签向量
+(<code>data_residency</code> · <code>filing_status</code> · <code>retention_policy</code> · <code>certifications</code>)——为 4.9 合规约束做准备。
+</div>
+
+</section>
+
+<section id="s9">
+<div class="section-label"><span class="num">09</span>关键风险与失败可能</div>
+<h2>Devil's Advocate · 六个值得真信的失败情景</h2>
+<p class="section-intro">
+不全是乐观——以下风险都有具体证据基础,每条都附缓解方案。
+</p>
+
+<div class="two-col">
+<div class="col-card">
+<h4>R1 · 反馈环路噪声大到不能驱动路由</h4>
+<p style="color:var(--ink-soft)">LLM-as-judge 自身评分漂移、judge 与主任务模型相关偏差、用户 thumbs 反馈率 &lt; 1% 导致信号稀疏。
+做出 Signal Layer 后发现噪声大到不能学习,差异化退化为"漂亮 dashboard"。<br><br>
+<strong style="color:var(--electric)">缓解</strong> · 不赌单一信号源(融合 judge + thumbs + 复制行为 + retention) · 在限定 task_type 上先做 ·
+信号弱时降级为"展示给客户看",已是 LiteLLM 之上的功能加成。</p>
+</div>
+
+<div class="col-card">
+<h4>R2 · meta-call 开销压不下来</h4>
+<p style="color:var(--ink-soft)">内容寻址路由要先调用一个小模型来 embedding/分类,即使最便宜模型也要 50-200ms 加 token 成本。
+agent / coding 类客户对延迟极敏感,把 TTFT 拉高导致流失。<br><br>
+<strong style="color:var(--electric)">缓解</strong> · 默认 <code>routing_mode=manual</code> 客户写 model name 时 0 meta-call ·
+auto 是 opt-in 卖点 · 缓存 prefix 指纹 · 用 0.1-0.5B 量级模型边缘部署。</p>
+</div>
+
+<div class="col-card">
+<h4>R3 · 信息素冷启动数据不足</h4>
+<p style="color:var(--ink-soft)">前 3-6 个月客户量小,trace 量少,cold path 学不出有用策略。"智能路由"实际上是 LiteLLM 同等水平。<br><br>
+<strong style="color:var(--electric)">缓解</strong> · 公开 benchmark 数据 bootstrap 初始策略表(LMSys Arena · Artificial Analysis) ·
+内部 dogfood:Di-Matrix · ETFONLY · TempusTech 是天然零号客户 ·
+不在外部宣传"学习中",前期定位"多供应商 + 透明观测"。</p>
+</div>
+
+<div class="col-card">
+<h4>R4 · 三轴解耦销售上太复杂</h4>
+<p style="color:var(--ink-soft)">身份-计费-路由解耦工程上正确,但客户已习惯 NewAPI 的"Token+Channel"。三层结构让 onboarding 复杂。<br><br>
+<strong style="color:var(--electric)">缓解</strong> · UI 保留"Token"作为 SSO 化身份的简写 ·
+默认 identity=billing=routing 的简单情况 · 三层显式只在企业版 + BYOK + 多团队场景露出。</p>
+</div>
+
+<div class="col-card">
+<h4>R5 · OTel GenAI 12-18 个月不 GA</h4>
+<p style="color:var(--ink-soft)">Status 仍 Development 长达 2 年,2026 Roadmap 没把 GenAI 列入第一批 stabilize。各供应商子规范继续分叉,"OTel GenAI 兼容"成为"形式合规、属性互斥"。<br><br>
+<strong style="color:var(--electric)">缓解</strong> · 短期做到 v1.36+ experimental schema 兼容即可 ·
+同时支持 OpenInference / OpenLLMetry 互转 · 对客户承诺"我们的 schema 跟着 OTel GenAI 走",不是"已 GA 兼容"。</p>
+</div>
+
+<div class="col-card">
+<h4>R6 · 跨代窗口比预期短</h4>
+<p style="color:var(--ink-soft)">Portkey · TrueFoundry · Datadog AI Agent Monitoring 都在持续投入。
+6-12 个月内某家补齐"闭环学习"那 30%,di-matrix.ai 窗口关闭。<br><br>
+<strong style="color:var(--electric)">缓解</strong> · 速度:MVP 6 周内上线,前 3 个月 zero-th customer 数据,M6 前差异化形态成型 ·
+聚焦中国出海 SaaS 细分 · 数据飞轮先跑起来,后来者再想抄也没冷启动数据。</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="s10">
+<div class="section-label"><span class="num">10</span>分阶段客户画像与购买驱动</div>
+<h2>四阶段牵引谁 · 凭什么签单</h2>
+<p class="section-intro">
+四个产品阶段对应四种买家画像。每个阶段需要分清三个角色——经济买家(掏钱的)、技术买家(评估技术的)、用户(实际用产品的)——
+他们三个的需求经常不一致,合同卡在哪一方就死在哪一方。
+更关键的是 <strong>buyer 的"驱动"不是产品功能</strong>——是他们正在经历的具体压力:预算审计、合规期限、Founder 焦虑、竞争对手挤压。
+对的产品对错的驱动一样卖不掉。
+</p>
+
+<div class="callout-text">
+<strong>一个会一直说错的话</strong> · 把 Di-Matrix / ETFONLY / TempusTech 称为 V1 阶段的"客户"是有问题的——
+那是 founder 在两个口袋之间走账,是 dogfood 不是营收。计算客户增长不要把它们算进去。
+本节里这三家放在零号客户位置(M1-M3 验证产品),不是变现的支点。
+</div>
+
+<h3>四阶段画像总览</h3>
+
+<div class="buyer-grid">
+
+<div class="buyer-card">
+<div class="head">
+<div class="phase-tag">Phase 1</div>
+<div class="head-meta">
+<h3>个人开发者 + AI 创业小团队</h3>
+<div class="when">W1 W6 · 2026.05 06 · MVP 双轨供应链</div>
+</div>
+<div class="head-acv">
+ACV
+<strong>¥200 ¥3K</strong>
+</div>
+</div>
+<div class="body">
+<div class="left">
+<div class="label">画像</div>
+<h4>谁会买</h4>
+<p><strong>典型用户</strong> · 中转站老用户切换 · 个人订阅多家 LLM 想统一接口 · Cline / Roo / CherryStudio 重度用户 · 1-3 人 AI 创业小团队的 CTO / 全栈工程师。</p>
+<p><strong>经济买家 = 用户</strong> · 拿信用卡或者人民币预付,自己一个人就拍板。</p>
+
+<div class="label" style="margin-top:14px">渠道</div>
+<p>V2EX · 即刻 · Twitter 中文圈 · GitHub Trending · CherryStudio / ChatBox 一键集成入口 · WeChat AI 群口碑。</p>
+</div>
+<div>
+<div class="label">驱动 · 为什么现在掏钱</div>
+<ul class="driver-list">
+<li><strong>痛点驱动</strong> · 现用中转站要么跑路过、要么发现假缓存被坑过,需要"看得见账单"的产品</li>
+<li><strong>价格驱动</strong> · DeepSeek V4-Flash 与 Gemini Flash-Lite 的价格屠夫已让"原价透传"叙事成立,中转站已无溢价空间</li>
+<li><strong>合规驱动(温和)</strong> · 想要发票 + 对公转账,但还没到企业采购流程</li>
+<li><strong>新模型驱动</strong> · OpenAI / Anthropic / Google 出新模型当天就要能用,无法等中转站审批</li>
+</ul>
+</div>
+</div>
+<div class="footer-row">
+<div class="item"><div class="k">销售方式</div><div class="v">自助注册 · PLG · 0 SDR 介入</div></div>
+<div class="item"><div class="k">关键 PMF 证据</div><div class="v">月活 ≥ 200 · NPS ≥ 30</div></div>
+<div class="item"><div class="k">坑 / 反指标</div><div class="v">沉默离开 · 不是真客户</div></div>
+</div>
+</div>
+
+<div class="buyer-card">
+<div class="head">
+<div class="phase-tag p2">Phase 2</div>
+<div class="head-meta">
+<h3>中国出海 SaaS / Agentic SaaS 团队</h3>
+<div class="when">M3 M6 · 2026.07 11 · 信息素启动</div>
+</div>
+<div class="head-acv">
+ACV
+<strong>¥30K ¥150K</strong>
+</div>
+</div>
+<div class="body">
+<div class="left">
+<div class="label">画像</div>
+<h4>谁会买</h4>
+<p><strong>典型公司</strong> · A 轮前后中国出海 SaaS,业务在欧美 / 东南亚,主体在境内或 HK。5-50 人技术团队,产品 ARR &lt; 5M USD。</p>
+<p><strong>经济买家</strong> · CTO 或 founder 直接拍板,有时联合 CFO 看年度成本</p>
+<p><strong>技术买家</strong> · 后端 lead,关心 OpenAI compat + observability</p>
+<p><strong>用户</strong> · 全栈工程师 + 数据工程师</p>
+
+<div class="label" style="margin-top:14px">渠道</div>
+<p>WeChat 出海 SaaS 群 · Founder Park · 飞书 / 钉钉 AI 群 · 投资人介绍 · 出海垂直媒体(白鲸出海 · 36Kr) · 鼎茂自身投资人网络。</p>
+</div>
+<div>
+<div class="label">驱动 · 为什么现在掏钱</div>
+<ul class="driver-list">
+<li><strong>成本审计驱动</strong> · LLM 月支出从 $500 涨到 $5000 引来 CFO 询问,需要 cost attribution + budget guardrail</li>
+<li><strong>多供应商驱动</strong> · 已用 OpenAI + Claude,DeepSeek 价格屠夫让 fallback / smart routing 变成必需</li>
+<li><strong>合规叙事驱动</strong> · 海外客户要求 DPA + SCC,但团队没人懂跨境合规怎么做</li>
+<li><strong>开发者体验驱动</strong> · prompt 改了就重新跑回归,缺一个 quality 监控面板</li>
+<li><strong>财务驱动</strong> · 国内主体需要增值税专票 + 人民币付款,海外 SaaS 给不了</li>
+</ul>
+</div>
+</div>
+<div class="footer-row">
+<div class="item"><div class="k">销售方式</div><div class="v">SDR + Founder Demo · 单笔签单 1-3 周</div></div>
+<div class="item"><div class="k">关键 PMF 证据</div><div class="v">付费转化率 ≥ 8% · LTV/CAC ≥ 3</div></div>
+<div class="item"><div class="k">坑 / 反指标</div><div class="v">月对账被会计部门挑战</div></div>
+</div>
+</div>
+
+<div class="buyer-card">
+<div class="head">
+<div class="phase-tag p3">Phase 3</div>
+<div class="head-meta">
+<h3>HK 持牌金融 + 跨境 Agentic 客户</h3>
+<div class="when">M6 M12 · 2026.12 27.05 · 跨代差异点</div>
+</div>
+<div class="head-acv">
+ACV
+<strong>¥300K ¥1.5M</strong>
+</div>
+</div>
+<div class="body">
+<div class="left">
+<div class="label">画像</div>
+<h4>谁会买</h4>
+<p><strong>典型公司 A</strong> · HK SFC 持牌的 Type 1/4/9 金融科技 · 资产管理公司 · 数字资产 ETF 发行人(ETFONLY 这一类的"真实外部客户")。</p>
+<p><strong>典型公司 B</strong> · 美 / 欧 Agentic SaaS,需要在 AWS Bedrock AgentCore 上部署 agent + 用 x402 自动结算外部 API。</p>
+<p><strong>经济买家</strong> · COO / Compliance Officer / Head of AI</p>
+<p><strong>技术买家</strong> · Platform Engineering Lead</p>
+<p><strong>关键阻挡角色</strong> · DPO / 法务 / 风控合规</p>
+
+<div class="label" style="margin-top:14px">渠道</div>
+<p>Cyberport / HKSTP 资源 · SFC 行业沙龙 · 数码港 AI 资助申报客户网络 · 鼎茂大脑业务单元客户复用 · LinkedIn ABM(Account-Based Marketing) · GitHub x402 ecosystem partner page。</p>
+</div>
+<div>
+<div class="label">驱动 · 为什么现在掏钱</div>
+<ul class="driver-list">
+<li><strong>合规期限驱动</strong> · EU AI Act 2026.08.02 高风险系统强制日 + PIPL 跨境认证 2026.01.01 已生效,DPO 找供应商签 DPA</li>
+<li><strong>x402 进场驱动</strong> · 2026.05 AWS Bedrock AgentCore Payments GA,客户的 agent 框架需要 x402 endpoint 才能跑外部计费工具</li>
+<li><strong>quality SLA 驱动</strong> · agent 任务的"成功完成 goal 比例"进入产品 KPI · 需要可证明的 quality 监控</li>
+<li><strong>审计驱动</strong> · 投资人 / 监管要求"AI 决策可追溯",普通中转站日志通不过</li>
+<li><strong>BYOK + KMS 驱动</strong> · 法务规定 API key 不能落第三方明文 DB · LiteLLM/Portkey 满足成本高,鼎茂私有部署 + KMS 集成是替代</li>
+</ul>
+</div>
+</div>
+<div class="footer-row">
+<div class="item"><div class="k">销售方式</div><div class="v">企业 SDR · POC · 法务谈判 6-12 周</div></div>
+<div class="item"><div class="k">关键 PMF 证据</div><div class="v">3+ 持牌客户签约 · 1+ x402 灯塔客户</div></div>
+<div class="item"><div class="k">坑 / 反指标</div><div class="v">SOC 2 Type II 拿不到 = 失血</div></div>
+</div>
+</div>
+
+<div class="buyer-card">
+<div class="head">
+<div class="phase-tag p4">Phase 4</div>
+<div class="head-meta">
+<h3>大型企业 AI Platform Team + 国产生态</h3>
+<div class="when">M12+ · 2027.06 后 · 流动性护城河</div>
+</div>
+<div class="head-acv">
+ACV
+<strong>¥1.5M ¥10M</strong>
+</div>
+</div>
+<div class="body">
+<div class="left">
+<div class="label">画像</div>
+<h4>谁会买</h4>
+<p><strong>典型公司 A</strong> · 中型企业 AI Platform Team(银行 · 保险 · 大型零售 · 制造)· 100+ 内部 AI 应用,需要统一 gateway。</p>
+<p><strong>典型公司 B</strong> · 政府 / 国央企的 AI 中台供应商,需要支持私有部署 + 算法备案模型 + 审计。</p>
+<p><strong>典型公司 C</strong> · 阿里云 / 火山引擎 / 腾讯云的"AI 中台"招标合作伙伴(白标转售)。</p>
+<p><strong>经济买家</strong> · CIO / CTO / VP Eng</p>
+<p><strong>技术买家</strong> · Platform Architect Committee</p>
+<p><strong>关键阻挡角色</strong> · 采购委员会 · 信安部门 · 法务总监</p>
+
+<div class="label" style="margin-top:14px">渠道</div>
+<p>Gartner / IDC 厂商象限上榜 · 行业大会演讲 · 政府 AI 资助项目背书 · 私有云大厂的 partner ecosystem · 头部投资机构企业服务 portfolio 互推 · 灯塔客户案例驱动。</p>
+</div>
+<div>
+<div class="label">驱动 · 为什么现在掏钱</div>
+<ul class="driver-list">
+<li><strong>统一治理驱动</strong> · CIO 看到部门各自买 LLM 月烧 ¥50M+,需要一个 gateway 统一治理 + cost attribution</li>
+<li><strong>合规体系化驱动</strong> · SOC 2 + ISO 27001 + HIPAA + PCI-DSS + 算法备案 五件套必须齐</li>
+<li><strong>MCP gateway 驱动</strong> · 内部 agent 大量接外部 MCP server,需要统一鉴权 + 审计 + 限流</li>
+<li><strong>白标 / OEM 驱动</strong> · 云厂商 / 系统集成商需要"贴标 AI Gateway",鼎茂作为底层供给方</li>
+<li><strong>政府订单驱动</strong> · "AI+政务"类项目要求 100% 私有部署 + 信创生态适配</li>
+</ul>
+</div>
+</div>
+<div class="footer-row">
+<div class="item"><div class="k">销售方式</div><div class="v">KA · BD · 投标 · 6-18 个月单笔</div></div>
+<div class="item"><div class="k">关键 PMF 证据</div><div class="v">2+ 灯塔合同 · 1+ 云厂商白标合作</div></div>
+<div class="item"><div class="k">坑 / 反指标</div><div class="v">陷入定制化无止境 · 现金流崩</div></div>
+</div>
+</div>
+
+</div>
+
+<h3>买家角色矩阵 — 在企业客户场景里谁说什么</h3>
+<p class="section-intro" style="margin-bottom:16px">
+对 SMB 客户(Phase 1/2),三角色合一,卖给一个人即可。<strong>对企业客户(Phase 3/4),必须同时满足四个角色的不同关切</strong>——任何一个不满意,deal 就卡住。
+</p>
+
+<div class="diagram" style="padding:24px 28px">
+
+<div class="persona-row">
+<div class="avatar">CFO</div>
+<div>
+<p class="meta-name">财务负责人 · 经济买家</p>
+<p class="meta-title">Cost attribution + budget governance</p>
+<p class="meta-line">关心 <strong>"这个月 LLM 烧了多少 · 哪个部门烧的 · 能不能控住"</strong>。需要看到 per-team budget · cost dashboard · 月度报告。
+卖给他的话是 <strong>"上月省了 X 万,本月预算上限自动卡死"</strong>。</p>
+</div>
+</div>
+
+<div class="persona-row">
+<div class="avatar">CTO</div>
+<div>
+<p class="meta-name">技术决策者 · 联合经济买家</p>
+<p class="meta-title">技术栈合理性 + 团队效率</p>
+<p class="meta-line">关心 <strong>"换 gateway 之后我团队要改多少代码 · 出问题谁兜底 · 我们的 LLM 架构是否一致"</strong>。
+卖给他的话是 <strong>"OpenAI compat + 一行 base_url 切换 · 7×24 SLA · 多供应商默认 fallback"</strong>。</p>
+</div>
+</div>
+
+<div class="persona-row">
+<div class="avatar">DPO</div>
+<div>
+<p class="meta-name">合规 / 法务 · 关键阻挡角色</p>
+<p class="meta-title">DPA · SCC · 数据驻留 · 算法备案</p>
+<p class="meta-line">关心 <strong>"这个供应商敢不敢签 DPA · 数据出不出境 · 出事我能不能找他"</strong>。**任何一项卡住整个合同**。
+卖给他的话是 <strong>"双轨主体 · 在岸数据驻留 · DPA 模板 · 不可篡改审计日志 · 责任明确条款"</strong>。</p>
+</div>
+</div>
+
+<div class="persona-row">
+<div class="avatar">PE</div>
+<div>
+<p class="meta-name">Platform Engineer · 用户</p>
+<p class="meta-title">体验 + 调试效率 + observability</p>
+<p class="meta-line">关心 <strong>"我每天用这个东西爽不爽 · trace 看得见吗 · 排查问题方便吗"</strong>。
+卖给他的话是 <strong>"OTel GenAI 原生 · 一键看 trace · LLM-as-judge 评估自动跑 · prompt 进 Git"</strong>。</p>
+</div>
+</div>
+
+</div>
+
+<h3>购买驱动力优先级 — 不同阶段的"撬动开关"</h3>
+
+<div class="diagram">
+<svg viewBox="0 0 1080 480" role="img" aria-labelledby="title10">
+<title id="title10">购买驱动力优先级</title>
+<defs>
+<marker id="ar10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#612FE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<g>
+<text x="40" y="28" fill="#1A1A2E" font-size="14" font-weight="500">不同阶段的"撬动开关"——位置越靠上,优先级越高</text>
+<text x="40" y="46" fill="#8A8AA0" font-size="11">同一驱动力在不同阶段的权重不同,营销叙事必须随阶段调整</text>
+</g>
+
+<g>
+<rect x="40" y="80" width="240" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="60" y="105" fill="#26215C" font-size="13" font-weight="500">Phase 1</text>
+<text x="60" y="120" fill="#3C3489" font-size="11">个人 / AI 创业小团队</text>
+
+<rect x="280" y="80" width="240" height="44" rx="8" fill="#F2F5F9" stroke="#54618B" stroke-width="0.5"/>
+<text x="300" y="105" fill="#1C1C50" font-size="13" font-weight="500">Phase 2</text>
+<text x="300" y="120" fill="#3C426D" font-size="11">中国出海 SaaS / Agentic</text>
+
+<rect x="520" y="80" width="240" height="44" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="540" y="105" fill="#4A1B0C" font-size="13" font-weight="500">Phase 3</text>
+<text x="540" y="120" fill="#712B13" font-size="11">HK 金融 / 跨境 Agentic</text>
+
+<rect x="760" y="80" width="240" height="44" rx="8" fill="#1C1C50" stroke="#612FE3" stroke-width="0.5"/>
+<text x="780" y="105" fill="#FFFFFF" font-size="13" font-weight="500">Phase 4</text>
+<text x="780" y="120" fill="#D8D1FF" font-size="11">大企业 AI Platform / 国产</text>
+</g>
+
+<g>
+<rect x="40" y="150" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="160" y="176" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">价格驱动 (#1)</text>
+
+<rect x="40" y="200" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="160" y="226" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">新模型驱动 (#2)</text>
+
+<rect x="40" y="250" width="240" height="42" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="160" y="276" text-anchor="middle" fill="#173404" font-size="12" font-weight="500">透明账单 (#3)</text>
+
+<rect x="40" y="300" width="240" height="42" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="160" y="326" text-anchor="middle" fill="#2C2C2A" font-size="12">合规(温和)</text>
+
+<rect x="40" y="350" width="240" height="42" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="160" y="376" text-anchor="middle" fill="#2C2C2A" font-size="12">企业治理(无)</text>
+</g>
+
+<g>
+<rect x="280" y="150" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="400" y="176" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">成本审计驱动 (#1)</text>
+
+<rect x="280" y="200" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="400" y="226" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">多供应商驱动 (#2)</text>
+
+<rect x="280" y="250" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="400" y="276" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">财务合规(发票/对公) (#3)</text>
+
+<rect x="280" y="300" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="400" y="326" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">DevExp 驱动 (#4)</text>
+
+<rect x="280" y="350" width="240" height="42" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="400" y="376" text-anchor="middle" fill="#173404" font-size="12">合规叙事(中)</text>
+</g>
+
+<g>
+<rect x="520" y="150" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="640" y="176" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">合规期限驱动 (#1)</text>
+
+<rect x="520" y="200" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="640" y="226" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">x402 / Agentic 驱动 (#2)</text>
+
+<rect x="520" y="250" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="640" y="276" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">quality SLA 驱动 (#3)</text>
+
+<rect x="520" y="300" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="640" y="326" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">BYOK / KMS 驱动 (#4)</text>
+
+<rect x="520" y="350" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="640" y="376" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">审计追溯 (#5)</text>
+</g>
+
+<g>
+<rect x="760" y="150" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="880" y="176" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">统一治理驱动 (#1)</text>
+
+<rect x="760" y="200" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="880" y="226" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">合规体系化驱动 (#2)</text>
+
+<rect x="760" y="250" width="240" height="42" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="880" y="276" text-anchor="middle" fill="#501313" font-size="12" font-weight="500">白标 / OEM 驱动 (#3)</text>
+
+<rect x="760" y="300" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="880" y="326" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">MCP 治理驱动 (#4)</text>
+
+<rect x="760" y="350" width="240" height="42" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="880" y="376" text-anchor="middle" fill="#412402" font-size="12" font-weight="500">政府订单驱动 (#5)</text>
+</g>
+
+<g>
+<rect x="40" y="412" width="500" height="48" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<rect x="46" y="422" width="14" height="14" rx="3" fill="#A32D2D"/>
+<text x="68" y="434" fill="#501313" font-size="12" font-weight="500">关键驱动 · 没满足就拒绝采购 · 营销叙事必须命中</text>
+
+<rect x="540" y="412" width="240" height="48" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<rect x="546" y="422" width="14" height="14" rx="3" fill="#854F0B"/>
+<text x="568" y="434" fill="#412402" font-size="12" font-weight="500">次要驱动 · 加分项</text>
+
+<rect x="785" y="412" width="240" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<rect x="791" y="422" width="14" height="14" rx="3" fill="#5F5E5A"/>
+<text x="813" y="434" fill="#2C2C2A" font-size="12" font-weight="500">背景驱动 · 不主动卖</text>
+</g>
+</svg>
+<div class="diagram-caption">图 10.1 · 不同阶段买家的驱动优先级。同一驱动力(如合规)在不同阶段权重完全不同</div>
+</div>
+
+<h3>从首次接触到签约 · 标准 GTM 漏斗(Phase 2 为参考)</h3>
+
+<div class="funnel-stages">
+<div class="stage">
+<div class="step">STAGE 1</div>
+<h4>触达</h4>
+<p>WeChat 出海群分享 · GitHub Trending · 投资人介绍 · "中转站跑路"事件后的备选搜索</p>
+</div>
+<div class="stage">
+<div class="step">STAGE 2</div>
+<h4>试用</h4>
+<p>$50 充值额度免费送 · 一行 base_url 接入 · 7 天看 dashboard</p>
+</div>
+<div class="stage">
+<div class="step">STAGE 3</div>
+<h4>验证</h4>
+<p>Founder Demo + 30min · 现场看自己业务的 cost / quality / cache 分布报表</p>
+</div>
+<div class="stage">
+<div class="step">STAGE 4</div>
+<h4>签约</h4>
+<p>$249/月 起跳 · 增值税专票 + 对公 · 合同 1-3 周走完</p>
+</div>
+</div>
+
+<h3>四阶段都不能踩的三个坑</h3>
+
+<div class="two-col">
+<div class="col-card">
+<h4>坑 1 · 先卖产品再讲驱动</h4>
+<p>传统做法是介绍"我们有 OTel GenAI · 信息素层 · 闭环学习"——客户听完面无表情。
+正确做法是先问<strong>"你上个月 LLM 账单是多少 / 是谁问的"</strong>,听到具体压力再讲对应功能。先 driver 再 feature。</p>
+</div>
+<div class="col-card">
+<h4>坑 2 · 把 P1 P2 P3 当作渐进升级</h4>
+<p>它们不是"客户长大了换更贵的套餐"——是<strong>完全不同的画像、渠道、销售方式</strong>。Phase 1 PLG 自助,Phase 3 ABM 法务谈判 6 周,组织能力差异 10 倍。
+要专人各做各的,不能一个销售跨阶段拉通。</p>
+</div>
+<div class="col-card">
+<h4>坑 3 · 把 dogfood 当真客户</h4>
+<p>Di-Matrix · ETFONLY · TempusTech 是<strong>验证产品的零号客户</strong>,不是变现的支点。
+计算 ARR 不要把它们算进去 · 路演不要拿它们当 case · 否则会以为有 PMF 实际上没有。</p>
+</div>
+<div class="col-card">
+<h4>坑 4 · 错过 x402 进场窗口</h4>
+<p>Phase 3 的 "x402 + Agentic" 驱动是<strong>2026 下半年的硬窗口</strong>——AWS Bedrock AgentCore Payments 已 GA,
+12 个月内 agent 客户会形成习惯定型。错过就只能 Phase 2 同质化竞争。务必 M6 前上线 x402 endpoint。</p>
+</div>
+</div>
+
+<div class="highlight">
+<h4>本节最值得记住的一句</h4>
+<p>对的产品对错的驱动一样卖不掉。<strong>四阶段做的不是产品迭代,是销售剧本的彻底重写</strong>——
+驱动不同 · 渠道不同 · 销售流程不同 · 组织能力要求不同。每跨一阶段,先重组销售再上产品。</p>
+</div>
+
+</section>
+
+<div class="highlight" style="margin-top:48px;padding:32px 36px;">
+<h4>最值得记住的一句</h4>
+<p style="font-size:15px;line-height:1.7;">
+当代所有 AI Token 路由产品都在解 1990 年代的问题——「如何更聪明地把请求转发出去」。
+跨代的设计,问的是另一个问题——<strong>「如何让转发本身从经验中学习」</strong>。
+这要求把观测、评估、路由从三个产品收回到一个产品里,把 quality 从二等信号提到一等公民,
+把客户的反馈直接闭合到下一次路由决策。<br><br>
+真正要赌的是:<strong>在 Token Pool 商品化的赛道上,做信息素层的赢家</strong>。
+</p>
+</div>
+
+<footer>
+di-matrix.ai · 业务与产品架构 v1.1 · 2026.05.10 · 内部底稿
+</footer>
+
+</div>
+
+</body>
+</html>

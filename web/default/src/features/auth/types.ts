@@ -21,6 +21,9 @@ export interface RegisterPayload {
   verification_code?: string
   aff?: string
   turnstile?: string
+  company_name?: string
+  industry?: string
+  phone?: string
 }
 
 export interface PasswordResetPayload {

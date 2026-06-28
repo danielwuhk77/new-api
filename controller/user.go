@@ -58,6 +58,8 @@ func Login(c *gin.Context) {
 			common.ApiErrorI18n(c, i18n.MsgDatabaseError)
 		case errors.Is(err, model.ErrUserEmptyCredentials):
 			common.ApiErrorI18n(c, i18n.MsgInvalidParams)
+		case errors.Is(err, model.ErrUserPendingApproval):
+			common.ApiErrorI18n(c, i18n.MsgUserPendingApproval)
 		default:
 			common.ApiErrorI18n(c, i18n.MsgUserUsernameOrPasswordError)
 		}
@@ -174,6 +176,16 @@ func Register(c *gin.Context) {
 		return
 	}
 	affCode := user.AffCode // this code is the inviter's code, not the user's own code
+	if common.RegisterByInviteOnly {
+		if affCode == "" {
+			common.ApiErrorI18n(c, i18n.MsgUserInviteCodeRequired)
+			return
+		}
+		if invId, _ := model.GetUserIdByAffCode(affCode); invId == 0 {
+			common.ApiErrorI18n(c, i18n.MsgUserInviteCodeInvalid)
+			return
+		}
+	}
 	inviterId, _ := model.GetUserIdByAffCode(affCode)
 	cleanUser := model.User{
 		Username:    user.Username,
@@ -181,6 +193,13 @@ func Register(c *gin.Context) {
 		DisplayName: user.Username,
 		InviterId:   inviterId,
 		Role:        common.RoleCommonUser, // 明确设置角色为普通用户
+	}
+	if common.EnterpriseRegistrationEnabled {
+		cleanUser.Status = common.UserStatusPending
+		cleanUser.CompanyName = user.CompanyName
+		cleanUser.Industry = user.Industry
+		cleanUser.MonthlyBudget = user.MonthlyBudget
+		cleanUser.Phone = user.Phone
 	}
 	if common.EmailVerificationEnabled {
 		cleanUser.Email = user.Email
@@ -225,6 +244,14 @@ func Register(c *gin.Context) {
 		}
 	}
 
+	if common.EnterpriseRegistrationEnabled {
+		c.JSON(http.StatusOK, gin.H{
+			"success": true,
+			"message": i18n.T(c, i18n.MsgUserRegisterPendingApproval),
+			"data":    map[string]any{"pending": true},
+		})
+		return
+	}
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "",
@@ -542,6 +569,42 @@ func GetUserModels(c *gin.Context) {
 	return
 }
 
+func GetUserModelMatrix(c *gin.Context) {
+	id := c.GetInt("id")
+	user, err := model.GetUserCache(id)
+	if err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	groups := service.GetUserUsableGroups(user.Group)
+	groupList := make([]string, 0, len(groups))
+	for g := range groups {
+		groupList = append(groupList, g)
+	}
+
+	modelSet := map[string]bool{}
+	for _, g := range groupList {
+		for _, m := range model.GetGroupEnabledModels(g) {
+			modelSet[m] = true
+		}
+	}
+	tagMap := model.GetModelChannelTypes(groupList)
+
+	type ModelEntry struct {
+		ModelName    string   `json:"model_name"`
+		ChannelTypes []string `json:"channel_types"`
+	}
+	entries := make([]ModelEntry, 0, len(modelSet))
+	for m := range modelSet {
+		types := tagMap[m]
+		if types == nil {
+			types = []string{}
+		}
+		entries = append(entries, ModelEntry{ModelName: m, ChannelTypes: types})
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": entries})
+}
+
 func UpdateUser(c *gin.Context) {
 	var updatedUser model.User
 	err := json.NewDecoder(c.Request.Body).Decode(&updatedUser)
@@ -846,6 +909,29 @@ type ManageRequest struct {
 	Action string `json:"action"`
 	Value  int    `json:"value"`
 	Mode   string `json:"mode"`
+}
+
+// ApproveUser approves a pending user (sets status from pending to enabled).
+func ApproveUser(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil || id <= 0 {
+		common.ApiErrorI18n(c, i18n.MsgInvalidId)
+		return
+	}
+	user, err := model.GetUserById(id, false)
+	if err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	if user.Status != common.UserStatusPending {
+		common.ApiErrorI18n(c, i18n.MsgInvalidParams)
+		return
+	}
+	if err := model.DB.Model(&model.User{}).Where("id = ?", id).Update("status", common.UserStatusEnabled).Error; err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": i18n.T(c, i18n.MsgUserApproveSuccess)})
 }
 
 // ManageUser Only admin user can do this

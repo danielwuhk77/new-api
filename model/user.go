@@ -52,6 +52,11 @@ type User struct {
 	StripeCustomer   string         `json:"stripe_customer" gorm:"type:varchar(64);column:stripe_customer;index"`
 	CreatedAt        int64          `json:"created_at" gorm:"autoCreateTime;column:created_at"`
 	LastLoginAt      int64          `json:"last_login_at" gorm:"default:0;column:last_login_at"`
+	// Enterprise registration fields
+	CompanyName   string `json:"company_name,omitempty" gorm:"type:varchar(100);default:''"`
+	Industry      string `json:"industry,omitempty" gorm:"type:varchar(50);default:''"`
+	MonthlyBudget int    `json:"monthly_budget,omitempty" gorm:"type:int;default:0"`
+	Phone         string `json:"phone,omitempty" gorm:"type:varchar(20);default:''"`
 }
 
 func (user *User) ToBaseUser() *UserBase {
@@ -610,7 +615,13 @@ func (user *User) ValidateAndFill() (err error) {
 		return fmt.Errorf("%w: %v", ErrDatabase, err)
 	}
 	okay := common.ValidatePasswordAndHash(password, user.Password)
-	if !okay || user.Status != common.UserStatusEnabled {
+	if !okay {
+		return ErrInvalidCredentials
+	}
+	if user.Status == common.UserStatusPending {
+		return ErrUserPendingApproval
+	}
+	if user.Status != common.UserStatusEnabled {
 		return ErrInvalidCredentials
 	}
 	return nil
